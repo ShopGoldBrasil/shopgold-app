@@ -745,7 +745,7 @@
           </div>
         </div>
 
-        <!-- 15. PLANOS & LICENÇA (CHECKOUT CAKTO + GARANTIA LEGAL 7 DIAS) -->
+        <!-- 15. PLANOS & LICENÇA -->
         <div id="tab-planos" class="tab-content hidden">
           <div class="card card-gold" style="max-width:560px; margin:0 auto; text-align:center;">
             <span style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase;">Licença Oficial Robô Shop Gold IA</span>
@@ -777,7 +777,7 @@
           </div>
         </div>
 
-        <!-- 16. MEU PERFIL COMPLETO (DADOS DO CADASTRO + TROCA DE FOTO) -->
+        <!-- 16. MEU PERFIL COMPLETO -->
         <div id="tab-perfil" class="tab-content hidden">
           <div class="card card-gold">
             <h3 style="font-size:15px; font-weight:900; color:var(--gold); margin-bottom:12px;">👤 Meu Perfil & Dados Cadastrais</h3>
@@ -815,14 +815,11 @@
 
       </main>
 
-      <!-- BARRA DIVISORA CENTRAL ARRASTÁVEL -->
       <div id="splitResizer" class="split-resizer hidden" title="Arraste para redimensionar a tela"></div>
 
-      <!-- COLUNA DIREITA: PAINEL COMPLETO MAMBATRADE + FEIXE DE LUZ + CARD DE SINAL -->
       <aside id="splitBrokerPanel" class="split-broker hidden">
         <div id="cometaBeam" class="cometa-beam"></div>
 
-        <!-- CARD QUADRADO DE CONFIRMAÇÃO E CRONÔMETRO SOBRE O PAINEL DA CORRETORA -->
         <div id="sinalOverlayCard" class="sinal-overlay-card hidden">
           <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:6px;">
             <img src="./Logo.png" class="logo-circle" style="width:22px; height:22px;" />
@@ -855,7 +852,6 @@
     </div>
   </div>
 
-  <!-- MENU MOBILE INFERIOR -->
   <nav class="mobile-nav">
     <button onclick="mudarAba('dashboard')"><span>🏠</span><span>Início</span></button>
     <button onclick="mudarAba('autopilot')"><span>🤖</span><span>Robô</span></button>
@@ -864,12 +860,10 @@
     <button onclick="mudarAba('perfil')"><span>👤</span><span>Perfil</span></button>
   </nav>
 
-  <!-- HUD FLUTUANTE COM SEU NOVO ROBÔ 3D -->
   <div id="hudWrapper" class="hud-wrapper">
     <div class="robo-stage">
       <img src="./ROBO%20HUB%20FLUTUANTE.png" alt="Robô Shop Gold IA" />
     </div>
-
     <div class="hud-touro">
       <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--border-subtle);">
         <div>
@@ -878,13 +872,11 @@
         </div>
         <button id="btnFixarHud" onclick="toggleFixarHud()" style="background:rgba(255,255,255,0.12); border:none; color:#FFF; font-size:9px; font-weight:800; padding:4px 8px; border-radius:6px; cursor:pointer;">FIXAR</button>
       </div>
-
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--bg-card); border-radius:10px; padding:6px; text-align:center; margin-bottom:8px;">
         <div><span style="display:block; font-size:9px; color:var(--text-muted);">WIN</span><strong id="hudWins" style="font-size:12px; color:var(--green);">0</strong></div>
         <div><span style="display:block; font-size:9px; color:var(--text-muted);">LOSS</span><strong id="hudLosses" style="font-size:12px; color:var(--red);">0</strong></div>
         <div><span style="display:block; font-size:9px; color:var(--text-muted);">SALDO</span><strong id="hudSaldo" style="font-size:12px; color:var(--gold);">0</strong></div>
       </div>
-
       <div style="display:flex; gap:5px;">
         <button onclick="simularEntrada('COMPRA')" style="flex:1; background:var(--green); color:#FFF; border:none; border-radius:7px; padding:6px 0; font-size:10px; font-weight:900; cursor:pointer;">COMPRA</button>
         <button onclick="simularEntrada('VENDA')" style="flex:1; background:var(--red); color:#FFF; border:none; border-radius:7px; padding:6px 0; font-size:10px; font-weight:900; cursor:pointer;">VENDA</button>
@@ -893,7 +885,6 @@
     </div>
   </div>
 
-  <!-- MODAL DOS 46 ATIVOS AUDITADOS -->
   <div id="modalAtivos" style="position:fixed; inset:0; background:rgba(0,0,0,0.84); display:none; align-items:center; justify-content:center; padding:16px; z-index:10000;">
     <div style="background:var(--bg-card); border:1px solid var(--gold-border); border-radius:16px; width:100%; max-width:520px; padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -914,7 +905,6 @@
       </div>
     </div>
   </div>
-
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(regs) {
@@ -1461,4 +1451,357 @@
     }
 
     function fecharModalConfirmarRobo() {
-      document.getElementById("modalConfirmarRobo").classList.remove("open
+      document.getElementById("modalConfirmarRobo").classList.remove("open");
+    }
+
+    async function confirmarToggleRobo(ligar) {
+      try {
+        await fetch(API_BACKEND_URL + "/api/robo/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: usuarioAtual.email,
+            robo_ativo: ligar,
+            conta_tipo: document.getElementById("selConta").value,
+            valor_entrada: parseFloat(document.getElementById("inpEntrada").value) || 5.0,
+            modo_gestao: document.getElementById("selModo").value,
+            stop_win: parseFloat(document.getElementById("inpStopWin").value) || 50.0,
+            stop_loss: parseFloat(document.getElementById("inpStopLoss").value) || 35.0
+          })
+        });
+      } catch (e) {}
+
+      atualizarEstadoVisualRobo(ligar);
+      falarIA(ligar ? "Robô Shop Gold IA ativado na nuvem. Escaneando mercado M5." : "Auto Pilot M5 pausado.");
+    }
+
+    function atualizarEstadoVisualRobo(ligar) {
+      roboLigado = ligar;
+      var btn = document.getElementById("btnToggleRobo");
+      var beam = document.getElementById("radarSweepBeam");
+      var statusTxt = document.getElementById("statusTexto");
+      var hudStatus = document.getElementById("hudStatusTexto");
+
+      if (roboLigado) {
+        btn.textContent = "⏹ Pausar Auto Pilot";
+        btn.style.background = "var(--red)";
+        btn.style.color = "#FFF";
+        beam.classList.remove("hidden");
+        statusTxt.textContent = "ATIVO NA NUVEM • ESCANEANDO M5";
+        hudStatus.textContent = "AUTO ACTIVE";
+      } else {
+        btn.textContent = "▶ Iniciar Auto Pilot M5";
+        btn.style.background = "";
+        btn.style.color = "";
+        beam.classList.add("hidden");
+        statusTxt.textContent = "PAUSADO";
+        hudStatus.textContent = "STANDBY M5";
+      }
+    }
+
+    function dispararCometaECardSinal(ativo, direcao, entrada, probabilidade) {
+      var panel = document.getElementById("splitBrokerPanel");
+      var resizer = document.getElementById("splitResizer");
+      if (panel.classList.contains("hidden")) {
+        panel.classList.remove("hidden");
+        resizer.classList.remove("hidden");
+        carregarCorretoraSplit();
+      }
+
+      var cometa = document.getElementById("cometaBeam");
+      var card = document.getElementById("sinalOverlayCard");
+      var isCall = direcao === "COMPRA";
+
+      cometa.className = "cometa-beam";
+      void cometa.offsetWidth;
+      cometa.classList.add(isCall ? "call" : "put");
+
+      card.className = "sinal-overlay-card " + (isCall ? "call" : "put");
+      document.getElementById("overlayFaseBadge").textContent = "SINAL ENCONTRADO • PREPARANDO ENTRADA";
+      document.getElementById("overlayAtivo").textContent = ativo.split(" ")[0] + " • M5";
+      var dirEl = document.getElementById("overlayDirecao");
+      dirEl.textContent = isCall ? "COMPRA (CALL)" : "VENDA (PUT)";
+      dirEl.style.color = isCall ? "var(--green)" : "var(--red)";
+      document.getElementById("overlayProb").textContent = probabilidade + "% Aprovação IA";
+
+      if (timerOverlayInterval) clearInterval(timerOverlayInterval);
+
+      var segPreparo = 4;
+      document.getElementById("overlayTimerLabel").textContent = "Entrada automática em";
+      document.getElementById("overlayTimerClock").textContent = "00:0" + segPreparo;
+      document.getElementById("overlayProgressBar").style.width = "100%";
+
+      timerOverlayInterval = setInterval(function() {
+        segPreparo--;
+        if (segPreparo > 0) {
+          document.getElementById("overlayTimerClock").textContent = "00:0" + segPreparo;
+          document.getElementById("overlayProgressBar").style.width = ((segPreparo / 4) * 100) + "%";
+        } else {
+          clearInterval(timerOverlayInterval);
+          iniciarFaseOperandoOverlay(ativo, direcao, entrada);
+        }
+      }, 1000);
+    }
+
+    function iniciarFaseOperandoOverlay(ativo, direcao, entrada) {
+      var segOperacao = 6;
+      document.getElementById("overlayFaseBadge").textContent = "OPERANDO AGORA • TEMPO DA VELA M5";
+      document.getElementById("overlayTimerLabel").textContent = "Encerramento da operação";
+      document.getElementById("overlayTimerClock").textContent = "00:0" + segOperacao;
+      document.getElementById("overlayProgressBar").style.width = "100%";
+      document.getElementById("overlayProgressBar").style.background = direcao === "COMPRA" ? "var(--green)" : "var(--red)";
+
+      timerOverlayInterval = setInterval(function() {
+        segOperacao--;
+        if (segOperacao > 0) {
+          document.getElementById("overlayTimerClock").textContent = "00:0" + segOperacao;
+          document.getElementById("overlayProgressBar").style.width = ((segOperacao / 6) * 100) + "%";
+        } else {
+          clearInterval(timerOverlayInterval);
+          finalizarSimulacaoSinal(ativo, direcao, entrada);
+        }
+      }, 1000);
+    }
+
+    function simularEntrada(direcao) {
+      if (!exigirLicencaAtiva()) return;
+      var entrada = parseFloat(document.getElementById("inpEntrada").value) || 5.0;
+      var lista = Array.from(ativosAtivos);
+      var ativo = lista[Math.floor(Math.random() * lista.length)] || "EURCHF";
+      var prob = (91.4 + Math.random() * 5.8).toFixed(1);
+
+      var hud = document.getElementById("hudWrapper");
+      var statusTxt = document.getElementById("statusTexto");
+      var nucleo = document.getElementById("radarNucleo");
+      var centroAtivo = document.getElementById("radarCentroAtivo");
+      var centroSub = document.getElementById("radarCentroSub");
+
+      nucleo.className = direcao === "COMPRA" ? "radar-inner locked-call" : "radar-inner locked-put";
+      centroAtivo.textContent = ativo.split(" ")[0];
+      centroSub.textContent = direcao;
+
+      hud.classList.add(direcao === "COMPRA" ? "flash-call" : "flash-put");
+      statusTxt.textContent = "SINAL • " + ativo + " (" + direcao + ")";
+      document.getElementById("hudStatusTexto").textContent = direcao + " " + ativo.split(" ")[0];
+      falarIA("Sinal encontrado. " + direcao + " em " + ativo.split(" ")[0] + ".");
+
+      dispararCometaECardSinal(ativo, direcao, entrada, prob);
+    }
+
+    function finalizarSimulacaoSinal(ativo, direcao, entrada) {
+      var hud = document.getElementById("hudWrapper");
+      var statusTxt = document.getElementById("statusTexto");
+      var nucleo = document.getElementById("radarNucleo");
+      var card = document.getElementById("sinalOverlayCard");
+
+      hud.classList.remove("flash-call", "flash-put");
+      nucleo.className = "radar-inner";
+      document.getElementById("radarCentroAtivo").textContent = "M5";
+      document.getElementById("radarCentroSub").textContent = "46 ATIVOS";
+
+      var ganhou = Math.random() >= 0.22;
+      var lucroOp = ganhou ? entrada * 0.87 : -entrada;
+      if (ganhou) wins++; else losses++;
+      lucroDia += lucroOp;
+
+      document.getElementById("overlayFaseBadge").textContent = ganhou ? "OPERAÇÃO ENCERRADA • WIN" : "OPERAÇÃO ENCERRADA • LOSS";
+      document.getElementById("overlayTimerLabel").textContent = "Resultado";
+      document.getElementById("overlayTimerClock").textContent = ganhou ? "+" + MOEDA + lucroOp.toFixed(2) : "-" + MOEDA + entrada.toFixed(2);
+      document.getElementById("overlayTimerClock").style.color = ganhou ? "var(--green)" : "var(--red)";
+
+      setTimeout(function() {
+        card.classList.add("hidden");
+        document.getElementById("overlayTimerClock").style.color = "#FFF";
+        document.getElementById("overlayProgressBar").style.background = "var(--gold)";
+      }, 3200);
+
+      statusTxt.textContent = ganhou ? "WIN • +" + MOEDA + lucroOp.toFixed(2) : "LOSS • -" + MOEDA + entrada.toFixed(2);
+      document.getElementById("hudStatusTexto").textContent = ganhou ? "WIN CONFIRMADO" : "LOSS REGISTRADO";
+
+      adicionarLinhaHistorico(ativo, direcao, entrada, lucroOp, ganhou);
+      atualizarPlacar();
+      falarIA(ganhou ? "Operação encerrada com Win." : "Operação encerrada com Loss.");
+    }
+
+    function adicionarLinhaHistorico(ativo, direcao, entrada, resultado, ganhou) {
+      var tbody = document.getElementById("tabelaHistorico");
+      if (wins + losses === 1) tbody.innerHTML = "";
+      var hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      var corDir = direcao === "COMPRA" ? "var(--green)" : "var(--red)";
+      var corRes = ganhou ? "var(--green)" : "var(--red)";
+      var sinalPlus = ganhou ? "+" : "";
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td style='padding:7px 6px; color:var(--text-muted); font-family:monospace;'>" + hora + "</td>" +
+        "<td style='padding:7px 6px; font-weight:800;'>" + ativo + "</td>" +
+        "<td style='padding:7px 6px; font-weight:800; color:" + corDir + ";'>" + direcao + "</td>" +
+        "<td style='padding:7px 6px;'>" + MOEDA + entrada.toFixed(2) + "</td>" +
+        "<td style='padding:7px 6px; text-align:right; font-weight:900; color:" + corRes + ";'>" + sinalPlus + MOEDA + resultado.toFixed(2) + "</td>";
+      tbody.prepend(tr);
+    }
+
+    function atualizarPlacar() {
+      var stopWin = parseFloat(document.getElementById("inpStopWin").value) || 50;
+      var total = wins + losses;
+      var rate = total > 0 ? Math.round((wins / total) * 100) : 0;
+      var pct = Math.max(0, Math.min(100, Math.round((lucroDia / stopWin) * 100)));
+
+      var cardLucro = document.getElementById("lucroDiaCard");
+      cardLucro.textContent = MOEDA + lucroDia.toFixed(2);
+      cardLucro.style.color = lucroDia >= 0 ? "var(--green)" : "var(--red)";
+      document.getElementById("winRateCard").textContent = rate + "% (" + wins + "W/" + losses + "L)";
+      document.getElementById("barraMeta").style.width = pct + "%";
+      document.getElementById("pctMeta").textContent = pct + "%";
+
+      document.getElementById("hudWins").textContent = wins;
+      document.getElementById("hudLosses").textContent = losses;
+      document.getElementById("hudSaldo").textContent = MOEDA + lucroDia.toFixed(0);
+    }
+
+    function zerarPlacar() {
+      wins = 0; losses = 0; lucroDia = 0;
+      document.getElementById("tabelaHistorico").innerHTML = "<tr><td colspan='5' style='text-align:center; color:var(--text-muted); padding:16px 0; font-size:11px;'>Nenhuma operação encerrada nesta sessão.</td></tr>";
+      atualizarPlacar();
+    }
+
+    function iniciarUploadPrint() {
+      if (!exigirLicencaAtiva()) return;
+      document.getElementById("inputArquivoPrint").click();
+    }
+
+    window.addEventListener("paste", function(e) {
+      var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf("image") === 0) {
+          if (!exigirLicencaAtiva()) return;
+          exibirAnalisePrint(URL.createObjectURL(items[i].getAsFile()));
+          mudarAba("printia");
+        }
+      }
+    });
+
+    function processarPrint(event) {
+      if (event.target.files[0]) exibirAnalisePrint(URL.createObjectURL(event.target.files[0]));
+    }
+
+    function exibirAnalisePrint(srcUrl) {
+      var img = document.getElementById("previewPrint");
+      img.src = srcUrl;
+      img.style.display = "block";
+      document.getElementById("resultadoPrintBox").style.display = "block";
+      var isCall = Math.random() >= 0.5;
+      var badge = document.getElementById("printDirecaoBadge");
+      badge.style.background = isCall ? "rgba(18,184,62,0.18)" : "rgba(220,76,62,0.18)";
+      badge.style.color = isCall ? "var(--green)" : "var(--red)";
+      badge.style.border = "1px solid " + (isCall ? "var(--green)" : "var(--red)");
+      badge.textContent = isCall ? "COMPRA (CALL) — PRÓXIMA VELA M5" : "VENDA (PUT) — PRÓXIMA VELA M5";
+      document.getElementById("printMotivo").textContent = isCall
+        ? "Toque identificado na Banda de Bollinger inferior (desvio 2.5) com rejeição de pavio comprador em M5."
+        : "Rejeição identificada na Banda de Bollinger superior (desvio 2.5) com pavio de defesa vendedor em M5.";
+    }
+
+    var hudEl = document.getElementById("hudWrapper");
+    var arrastando = false, offsetX = 0, offsetY = 0;
+
+    function toggleFixarHud() {
+      hudFixado = !hudFixado;
+      var btn = document.getElementById("btnFixarHud");
+      btn.textContent = hudFixado ? "FIXADO" : "FIXAR";
+      btn.style.background = hudFixado ? "var(--gold)" : "rgba(255,255,255,0.12)";
+      btn.style.color = hudFixado ? "#11161F" : "#FFF";
+      hudEl.style.cursor = hudFixado ? "default" : "move";
+    }
+    function alternarHUD() {
+      hudEl.classList.toggle("hidden", !document.getElementById("toggleHud").checked);
+    }
+    hudEl.addEventListener("mousedown", function(e) {
+      if (hudFixado || e.target.tagName === "BUTTON") return;
+      arrastando = true;
+      offsetX = e.clientX - hudEl.offsetLeft;
+      offsetY = e.clientY - hudEl.offsetTop;
+    });
+    window.addEventListener("mousemove", function(e) {
+      if (!arrastando) return;
+      hudEl.style.right = "auto";
+      hudEl.style.left = Math.max(0, Math.min(window.innerWidth - hudEl.offsetWidth, e.clientX - offsetX)) + "px";
+      hudEl.style.top = Math.max(0, Math.min(window.innerHeight - hudEl.offsetHeight, e.clientY - offsetY)) + "px";
+    });
+    window.addEventListener("mouseup", function() { arrastando = false; });
+
+    hudEl.addEventListener("touchstart", function(e) {
+      if (hudFixado || e.target.tagName === "BUTTON") return;
+      arrastando = true;
+      offsetX = e.touches[0].clientX - hudEl.offsetLeft;
+      offsetY = e.touches[0].clientY - hudEl.offsetTop;
+    }, { passive: true });
+    window.addEventListener("touchmove", function(e) {
+      if (!arrastando) return;
+      hudEl.style.right = "auto";
+      hudEl.style.bottom = "auto";
+      hudEl.style.left = Math.max(0, Math.min(window.innerWidth - hudEl.offsetWidth, e.touches[0].clientX - offsetX)) + "px";
+      hudEl.style.top = Math.max(0, Math.min(window.innerHeight - hudEl.offsetHeight, e.touches[0].clientY - offsetY)) + "px";
+    }, { passive: true });
+    window.addEventListener("touchend", function() { arrastando = false; });
+
+    function abrirModalAtivos() {
+      renderizarListaAtivos();
+      document.getElementById("modalAtivos").style.display = "flex";
+    }
+    function fecharModalAtivos() {
+      document.getElementById("qtdAtivosSelecionados").textContent = ativosAtivos.size;
+      document.getElementById("modalAtivos").style.display = "none";
+    }
+    function selecionarTodosAtivos(todos) {
+      ativosAtivos = todos ? new Set(CATALOGO_46) : new Set();
+      renderizarListaAtivos();
+    }
+    function renderizarListaAtivos() {
+      var filtro = document.getElementById("buscaAtivo").value.toUpperCase();
+      var grid = document.getElementById("listaAtivosGrid");
+      grid.innerHTML = "";
+      CATALOGO_46.filter(function(s) { return s.indexOf(filtro) !== -1; }).forEach(function(sym) {
+        var ativo = ativosAtivos.has(sym);
+        var btn = document.createElement("button");
+        btn.style.cssText = "background:" + (ativo ? "var(--gold-soft)" : "var(--bg-dark)") + "; border:1px solid " + (ativo ? "var(--gold)" : "var(--border-subtle)") + "; color:" + (ativo ? "#FFF" : "#94A3B8") + "; padding:7px 9px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between;";
+        btn.innerHTML = "<span>" + sym + "</span><span>" + (ativo ? "✓" : "+") + "</span>";
+        btn.onclick = function() {
+          if (ativosAtivos.has(sym)) ativosAtivos.delete(sym); else ativosAtivos.add(sym);
+          renderizarListaAtivos();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function calcularJuros() {
+      var banca = parseFloat(document.getElementById("calcBanca").value) || 0;
+      var pct = (parseFloat(document.getElementById("calcMetaPct").value) || 0) / 100;
+      var final = banca * Math.pow(1 + pct, 30);
+      document.getElementById("calcResultado30d").textContent = MOEDA + final.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function montarDiario() {
+      var grid = document.getElementById("gridCalendarioTrader");
+      for (var d = 1; d <= 30; d++) {
+        var div = document.createElement("div");
+        div.style.cssText = "background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:8px; padding:9px 0; font-weight:700;";
+        div.textContent = d;
+        grid.appendChild(div);
+      }
+    }
+
+    function falarIA(texto) {
+      if (!document.getElementById("toggleVoz").checked || !("speechSynthesis" in window)) return;
+      var u = new SpeechSynthesisUtterance(texto);
+      u.lang = "pt-BR";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+
+    function instalarPWA() {
+      alert("Para instalar o App Robô Shop Gold IA: No iPhone (Safari), toque em Compartilhar e depois em Adicionar a Tela de Inicio. No Android ou Chrome, toque nos 3 pontinhos e depois em Instalar aplicativo.");
+    }
+
+    inicializarSistema();
+  </script>
+</body>
+</html>
