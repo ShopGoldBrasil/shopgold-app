@@ -650,7 +650,7 @@
             </div>
           </div>
         </div>
-        <!-- 9. RADAR DE MERCADO -->
+                <!-- 9. RADAR DE MERCADO -->
         <div id="tab-radar" class="tab-content hidden">
           <div class="card card-gold">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1484,25 +1484,4 @@
       var hudStatus = document.getElementById("hudStatusTexto");
 
       if (roboLigado) {
-        btn.textContent = "⏹ Pausar Auto Pilot";
-        btn.style.background = "var(--red)";
-        btn.style.color = "#FFF";
-        beam.classList.remove("hidden");
-        statusTxt.textContent = "ATIVO NA NUVEM • ESCANEANDO M5";
-        hudStatus.textContent = "AUTO ACTIVE";
-      } else {
-        btn.textContent = "▶ Iniciar Auto Pilot M5";
-        btn.style.background = "";
-        btn.style.color = "";
-        beam.classList.add("hidden");
-        statusTxt.textContent = "PAUSADO";
-        hudStatus.textContent = "STANDBY M5";
-      }
-    }
-
-    function dispararCometaECardSinal(ativo, direcao, entrada, probabilidade) {
-      var panel = document.getElementById("splitBrokerPanel");
-      var resizer = document.getElementById("splitResizer");
-      if (panel.classList.contains("hidden")) {
-        panel.classList.remove("hidden");
-        resizer.classList.remove
+        btn.textContent = "⏹
