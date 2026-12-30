@@ -652,7 +652,7 @@
             </div>
           </div>
         </div>
-                <!-- 9. RADAR DE MERCADO -->
+        <!-- 9. RADAR DE MERCADO -->
         <div id="tab-radar" class="tab-content hidden">
           <div class="card card-gold">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1461,47 +1461,4 @@
     }
 
     function fecharModalConfirmarRobo() {
-      document.getElementById("modalConfirmarRobo").classList.remove("open");
-    }
-
-    async function confirmarToggleRobo(ligar) {
-      try {
-        await fetch(API_BACKEND_URL + "/api/robo/config", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: usuarioAtual.email,
-            robo_ativo: ligar,
-            conta_tipo: document.getElementById("selConta").value,
-            valor_entrada: parseFloat(document.getElementById("inpEntrada").value) || 5.0,
-            modo_gestao: document.getElementById("selModo").value,
-            stop_win: parseFloat(document.getElementById("inpStopWin").value) || 50.0,
-            stop_loss: parseFloat(document.getElementById("inpStopLoss").value) || 35.0
-          })
-        });
-      } catch (e) {}
-
-      atualizarEstadoVisualRobo(ligar);
-      falarIA(ligar ? "Robô Shop Gold IA ativado na nuvem. Escaneando mercado M5." : "Auto Pilot M5 pausado.");
-    }
-
-    function atualizarEstadoVisualRobo(ligar) {
-      roboLigado = ligar;
-      var btn = document.getElementById("btnToggleRobo");
-      var beam = document.getElementById("radarSweepBeam");
-      var statusTxt = document.getElementById("statusTexto");
-      var hudStatus = document.getElementById("hudStatusTexto");
-
-      if (roboLigado) {
-        btn.textContent = "⏹ Pausar Auto Pilot";
-        btn.style.background = "var(--red)";
-        btn.style.color = "#FFF";
-        beam.classList.remove("hidden");
-        statusTxt.textContent = "ATIVO NA NUVEM • ESCANEANDO M5";
-        hudStatus.textContent = "AUTO ACTIVE";
-      } else {
-        btn.textContent = "▶ Iniciar Auto Pilot M5";
-        btn.style.background = "";
-        btn.style.color = "";
-        beam.
-
+      document.getElementById("modalConfirmarRobo").classList.remove("open
