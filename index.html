@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#11161F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Shop Gold Brasil IA — Auto Pilot Institucional M5</title>
+  <title>Robô Shop Gold IA — Auto Pilot Institucional M5</title>
+  <link rel="icon" type="image/png" href="./Logo.png" />
+  <link rel="apple-touch-icon" href="./Logo.png" />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -30,6 +32,7 @@
     .btn-green:hover { filter: brightness(1.08); }
     .btn-dark { background: var(--bg-input); color: #FFF; border: 1px solid var(--border-subtle); border-radius: 10px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-dark:hover { border-color: var(--gold-border); }
+    .logo-circle { border-radius: 50%; object-fit: contain; background: #FFF; padding: 2px; }
 
     /* TELA DE LOGIN / CADASTRO */
     .auth-screen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1B2436 0%, #0D1119 70%); z-index: 20000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
@@ -137,12 +140,12 @@
   </style>
 </head>
 <body>
-  <!-- TELA DE LOGIN / CADASTRO PRÓPRIO (SHOP GOLD BRASIL IA) -->
+  <!-- TELA DE LOGIN / CADASTRO PRÓPRIO (ROBÔ SHOP GOLD IA) -->
   <div id="authScreen" class="auth-screen">
     <div class="auth-box">
       <div style="text-align:center;">
-        <img src="./logo.jpg" alt="Shop Gold Brasil Oficial" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); background:#FFF; margin:0 auto 10px; display:block; box-shadow:0 0 22px rgba(245,196,48,0.35);" />
-        <h1 style="font-size:20px; font-weight:900;">SHOP GOLD BRASIL <span style="color:var(--gold);">IA</span></h1>
+        <img src="./Logo.png" alt="Robô Shop Gold IA" class="logo-circle" style="width:82px; height:82px; border:2px solid var(--gold); margin:0 auto 10px; display:block; box-shadow:0 0 22px rgba(245,196,48,0.35);" />
+        <h1 style="font-size:20px; font-weight:900;">ROBÔ SHOP GOLD <span style="color:var(--gold);">IA</span></h1>
         <p style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">Plataforma Institucional Auto Pilot M5 • MambaTrade</p>
       </div>
 
@@ -216,9 +219,9 @@
   <!-- BANNER INSTALAÇÃO APP PWA -->
   <div id="pwaBanner" class="pwa-banner">
     <div style="display:flex; align-items:center; gap:10px;">
-      <img src="./logo.jpg" alt="Shop Gold Brasil Oficial" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold); background:#FFF;" />
+      <img src="./Logo.png" alt="Robô Shop Gold IA" class="logo-circle" style="width:38px; height:38px; border:1.5px solid var(--gold);" />
       <div>
-        <div style="font-size:13px; font-weight:800;">Instale o App Shop Gold Brasil IA</div>
+        <div style="font-size:13px; font-weight:800;">Instale o App Robô Shop Gold IA</div>
         <div style="font-size:11px; color:var(--text-muted);">Acesso rápido na tela inicial do celular e PC com execução instantânea M5.</div>
       </div>
     </div>
@@ -233,7 +236,7 @@
     <button onclick="toggleMenuMobile()" class="btn-dark" style="padding:7px 12px; font-size:13px; color:var(--gold); border-color:var(--gold-border);">☰ Menu Completo</button>
     <div style="display:flex; align-items:center; gap:7px;">
       <span id="badgeLicencaMobile" style="font-size:10px; font-weight:900; padding:3px 7px; border-radius:6px; background:rgba(220,76,62,0.2); color:var(--red);">INATIVA</span>
-      <strong style="font-size:12px;">SHOP GOLD <span style="color:var(--gold);">IA</span></strong>
+      <strong style="font-size:12px;">ROBÔ SHOP GOLD <span style="color:var(--gold);">IA</span></strong>
     </div>
   </div>
   <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleMenuMobile()"></div>
@@ -249,9 +252,9 @@
     <aside class="sidebar">
       <div>
         <div class="brand">
-          <img id="sidebarAvatarImg" src="./logo.jpg" alt="Perfil" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold); background:#FFF; flex-shrink:0;" />
+          <img id="sidebarAvatarImg" src="./Logo.png" alt="Perfil" class="logo-circle" style="width:42px; height:42px; border:1.5px solid var(--gold); flex-shrink:0;" />
           <div style="overflow:hidden;">
-            <h1 id="sidebarNomeUsuario" style="font-size:13.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">SHOP GOLD <span style="color:var(--gold);">IA</span></h1>
+            <h1 id="sidebarNomeUsuario" style="font-size:13px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ROBÔ SHOP GOLD <span style="color:var(--gold);">IA</span></h1>
             <span id="badgeLicencaSidebar" style="display:inline-block; margin-top:2px; font-size:9.5px; font-weight:900; padding:2px 7px; border-radius:5px; background:rgba(220,76,62,0.2); color:var(--red);">LICENÇA INATIVA</span>
           </div>
         </div>
@@ -294,7 +297,6 @@
 
         <!-- 1. DASHBOARD PRINCIPAL + VITRINE DA OFERTA OFICIAL -->
         <div id="tab-dashboard" class="tab-content">
-          <!-- CARD DA OFERTA OFICIAL PARA CONTAS COM LICENÇA INATIVA -->
           <div id="bannerOfertaDashboard" class="card card-gold" style="background:linear-gradient(145deg,#171E2B,#0F141D); border:2px solid var(--gold);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
               <div style="flex:1; min-width:260px;">
@@ -318,8 +320,8 @@
           </div>
 
           <div class="card card-gold" style="text-align:center; padding:24px 18px;">
-            <img src="./logo.jpg" alt="Shop Gold Brasil Oficial" style="width:82px; height:82px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold); background:#FFF; margin:0 auto 10px; display:block; box-shadow:0 0 24px rgba(245,196,48,0.35);" />
-            <h2 style="font-size:21px; font-weight:900;">Shop Gold Brasil <span style="color:var(--gold);">IA</span></h2>
+            <img src="./Logo.png" alt="Robô Shop Gold IA" class="logo-circle" style="width:86px; height:86px; border:2.5px solid var(--gold); margin:0 auto 10px; display:block; box-shadow:0 0 24px rgba(245,196,48,0.35);" />
+            <h2 style="font-size:21px; font-weight:900;">Robô Shop Gold <span style="color:var(--gold);">IA</span></h2>
             <p id="statusResumoDashboard" style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Extermine a indecisão. Opere com método institucional M5 na MambaTrade.</p>
             <div style="margin-top:15px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
               <button onclick="mudarAba('corretora')" class="btn-gold" style="padding:11px 18px; font-size:12.5px;">🏛️ Conectar Corretora MambaTrade</button>
@@ -483,7 +485,7 @@
           <div class="card card-gold">
             <span style="font-size:10.5px; font-weight:800; color:var(--gold); text-transform:uppercase;">Operações Tão Rápidas Quanto a Sua Decisão</span>
             <h2 style="font-size:20px; font-weight:900; margin-top:4px;">Comece em 3 Passos na MambaTrade</h2>
-            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Forex, cripto e commodities no mesmo painel com execução automática M5 da Shop Gold Brasil IA.</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Forex, cripto e commodities no mesmo painel com execução automática M5 do Robô Shop Gold IA.</p>
             <div class="grid-3" style="margin-top:16px;">
               <div style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:14px; padding:16px;">
                 <span style="background:var(--gold); color:#11161F; font-weight:900; font-size:11px; padding:3px 9px; border-radius:99px;">01</span>
@@ -619,7 +621,7 @@
             <div class="card card-gold" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
               <div>
                 <h3 style="font-size:15px; font-weight:900; color:#FFF;">Novo na MambaTrade?</h3>
-                <p style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Crie sua conta oficial na <strong style="color:var(--gold);">MambaTrade</strong> e garanta integração total com o <strong>Auto Pilot M5 Shop Gold IA</strong>.</p>
+                <p style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Crie sua conta oficial na <strong style="color:var(--gold);">MambaTrade</strong> e garanta integração total com o <strong>Robô Shop Gold IA</strong>.</p>
                 <ul style="list-style:none; margin-top:14px; font-size:12px; color:#E2E8F0; display:flex; flex-direction:column; gap:8px;">
                   <li>✔ Abertura de conta instantânea e gratuita</li>
                   <li>✔ Conta Demo ilimitada para validação</li>
@@ -650,7 +652,7 @@
             </div>
           </div>
         </div>
-                <!-- 9. RADAR DE MERCADO -->
+        <!-- 9. RADAR DE MERCADO -->
         <div id="tab-radar" class="tab-content hidden">
           <div class="card card-gold">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -730,7 +732,7 @@
         <!-- 14. TUTORIAIS INTERATIVOS (8 PASSOS) -->
         <div id="tab-tutoriais" class="tab-content hidden">
           <div class="card card-gold">
-            <h2 style="font-size:15px; font-weight:900; color:var(--gold); margin-bottom:4px;">🎓 Academia Shop Gold Brasil IA — 8 Passos</h2>
+            <h2 style="font-size:15px; font-weight:900; color:var(--gold); margin-bottom:4px;">🎓 Academia Robô Shop Gold IA — 8 Passos</h2>
             <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:14px;">Clique em qualquer aula abaixo para abrir o guia interativo e ir direto para a tela.</p>
             <div id="playerAulaBox" style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:14px; padding:16px; margin-bottom:14px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -780,7 +782,7 @@
           <div class="card card-gold">
             <h3 style="font-size:15px; font-weight:900; color:var(--gold); margin-bottom:12px;">👤 Meu Perfil & Dados Cadastrais</h3>
             <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px; flex-wrap:wrap;">
-              <img id="perfilAvatarPreview" src="./logo.jpg" alt="Avatar" style="width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); background:#FFF;" />
+              <img id="perfilAvatarPreview" src="./Logo.png" alt="Avatar" class="logo-circle" style="width:74px; height:74px; border:2px solid var(--gold);" />
               <div>
                 <input type="file" id="inpFotoPerfil" accept="image/*" style="display:none;" onchange="trocarFotoPerfil(event)" />
                 <button onclick="document.getElementById('inpFotoPerfil').click()" class="btn-dark" style="padding:8px 14px; font-size:12px; color:var(--gold); border-color:var(--gold-border);">📷 Alterar Foto de Perfil</button>
@@ -823,7 +825,7 @@
         <!-- CARD QUADRADO DE CONFIRMAÇÃO E CRONÔMETRO SOBRE O PAINEL DA CORRETORA -->
         <div id="sinalOverlayCard" class="sinal-overlay-card hidden">
           <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:6px;">
-            <img src="./logo.jpg" style="width:20px; height:20px; border-radius:50%;" />
+            <img src="./Logo.png" class="logo-circle" style="width:22px; height:22px;" />
             <span id="overlayFaseBadge" style="font-size:10px; font-weight:900; color:var(--gold); text-transform:uppercase;">SINAL ENCONTRADO • PREPARANDO</span>
           </div>
           <div id="overlayAtivo" style="font-size:19px; font-weight:900; color:#FFF;">EUR/CHF • M5</div>
@@ -871,7 +873,7 @@
     <div class="hud-touro">
       <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--border-subtle);">
         <div>
-          <div style="font-size:11px; font-weight:900;">SHOP GOLD <span style="color:var(--gold);">IA</span></div>
+          <div style="font-size:10.5px; font-weight:900;">ROBÔ SHOP GOLD <span style="color:var(--gold);">IA</span></div>
           <div id="hudStatusTexto" style="font-size:9px; font-weight:800; color:var(--gold); text-transform:uppercase;">STANDBY M5</div>
         </div>
         <button id="btnFixarHud" onclick="toggleFixarHud()" style="background:rgba(255,255,255,0.12); border:none; color:#FFF; font-size:9px; font-weight:800; padding:4px 8px; border-radius:6px; cursor:pointer;">FIXAR</button>
@@ -914,11 +916,17 @@
   </div>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
+      });
+    }
+
     var API_BACKEND_URL = "https://" + "intelligent-amazement-production-1e05480c" + ".up.railway.app";
     var LINK_CHECKOUT_CAKTO = "https://" + "pay." + "cakto.com.br" + "/9yhcvyn_1589730";
     var LINK_AFILIADO_MAMBA = "https://" + "r." + "ryvon.io" + "/l/1296/1320";
     var APP_MAMBA_URL = "https://" + "app." + "mambatrade.com";
-    var LINK_WHATSAPP_SUPORTE = "https://" + "wa.me" + "/5511927925204?text=Ol%C3%A1!%20Preciso%20de%20suporte%20na%20plataforma%20Shop%20Gold%20Brasil%20IA.";
+    var LINK_WHATSAPP_SUPORTE = "https://" + "wa.me" + "/5511927925204?text=Ol%C3%A1!%20Preciso%20de%20suporte%20na%20plataforma%20Rob%C3%B4%20Shop%20Gold%20IA.";
 
     var AULAS_TUTORIAIS = [
       { titulo: "Passo 1: Criando sua Conta Oficial na MambaTrade", desc: "Acesse a aba Corretora no menu esquerdo e clique no botão dourado 'Criar Conta na MambaTrade ↗' para abrir seu cadastro oficial com integração total.", duracao: "01:45", badge: "1. CADASTRO OFICIAL", destaque: "Botão Dourado: Criar Conta na MambaTrade ↗", acaoTexto: "Ir para Aba Corretora →", abaDestino: "corretora" },
@@ -1054,7 +1062,7 @@
       document.getElementById("authScreen").classList.add("hidden");
 
       var nomeCompleto = (u.nome + " " + (u.sobrenome || "")).trim();
-      document.getElementById("sidebarNomeUsuario").textContent = nomeCompleto || "SHOP GOLD IA";
+      document.getElementById("sidebarNomeUsuario").textContent = nomeCompleto || "ROBÔ SHOP GOLD IA";
       document.getElementById("perfNome").value = u.nome || "";
       document.getElementById("perfSobrenome").value = u.sobrenome || "";
       document.getElementById("perfWhatsapp").value = u.whatsapp || "";
@@ -1473,7 +1481,7 @@
       } catch (e) {}
 
       atualizarEstadoVisualRobo(ligar);
-      falarIA(ligar ? "Shop Gold Brasil IA ativado na nuvem. Escaneando mercado M5." : "Auto Pilot M5 pausado.");
+      falarIA(ligar ? "Robô Shop Gold IA ativado na nuvem. Escaneando mercado M5." : "Auto Pilot M5 pausado.");
     }
 
     function atualizarEstadoVisualRobo(ligar) {
@@ -1484,4 +1492,20 @@
       var hudStatus = document.getElementById("hudStatusTexto");
 
       if (roboLigado) {
-        btn.textContent = "⏹
+        btn.textContent = "⏹ Pausar Auto Pilot";
+        btn.style.background = "var(--red)";
+        btn.style.color = "#FFF";
+        beam.classList.remove("hidden");
+        statusTxt.textContent = "ATIVO NA NUVEM • ESCANEANDO M5";
+        hudStatus.textContent = "AUTO ACTIVE";
+      } else {
+        btn.textContent = "▶ Iniciar Auto Pilot M5";
+        btn.style.background = "";
+        btn.style.color = "";
+        beam.classList.add("hidden");
+        statusTxt.textContent = "PAUSADO";
+        hudStatus.textContent = "STANDBY M5";
+      }
+    }
+
+    function dispararCometaEC
