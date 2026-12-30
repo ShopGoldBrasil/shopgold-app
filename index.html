@@ -652,7 +652,7 @@
             </div>
           </div>
         </div>
-        <!-- 9. RADAR DE MERCADO -->
+                <!-- 9. RADAR DE MERCADO -->
         <div id="tab-radar" class="tab-content hidden">
           <div class="card card-gold">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -701,12 +701,12 @@
           <div class="card">
             <h2 style="font-size:14px; font-weight:900; color:var(--gold); margin-bottom:12px;">🧮 Calculadora de Juros Compostos (30 Dias)</h2>
             <div class="grid-2" style="margin-bottom:12px;">
-              <div class="field"><label>Banca Inicial (R\$)</label><input type="number" id="calcBanca" value="200" oninput="calcularJuros()" /></div>
+              <div class="field"><label>Banca Inicial (BRL)</label><input type="number" id="calcBanca" value="200" oninput="calcularJuros()" /></div>
               <div class="field"><label>Meta Diária (%)</label><input type="number" id="calcMetaPct" value="5" oninput="calcularJuros()" style="color:var(--gold);" /></div>
             </div>
             <div style="background:var(--bg-dark); border:1px solid var(--gold-border); padding:14px; border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size:12.5px;">Projeção ao final de 30 dias:</span>
-              <strong id="calcResultado30d" style="font-size:18px; color:var(--green);">R\$ 864,39</strong>
+              <strong id="calcResultado30d" style="font-size:18px; color:var(--green);">864,39</strong>
             </div>
           </div>
         </div>
@@ -754,10 +754,10 @@
               Finalize o pagamento na Cakto usando o <strong>mesmo e-mail</strong> do seu cadastro (<strong id="emailPlanoAviso" style="color:var(--gold);">seu e-mail</strong>) para liberação instantânea.
             </p>
             <div style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:14px; padding:16px; margin:16px 0;">
-              <span style="font-size:12px; color:var(--text-muted); text-decoration:line-through;">De R\$ 359,99</span>
-              <div style="font-size:30px; font-weight:900; color:var(--green); margin:2px 0;">Por R\$ 299,99</div>
+              <span style="font-size:12px; color:var(--text-muted); text-decoration:line-through;">De 359,99</span>
+              <div style="font-size:30px; font-weight:900; color:var(--green); margin:2px 0;">Por 299,99 BRL</div>
               <div style="font-size:11.5px; color:var(--gold); font-weight:800;">Aplique o cupom <strong>gold60</strong> • Licença 1 Ano (365 dias)</div>
-              <div style="font-size:11px; color:#CBD5E1; margin-top:4px;">+ Opção de <strong>Upgrade Vitalício (+R\$ 150,00)</strong> direto no checkout</div>
+              <div style="font-size:11px; color:#CBD5E1; margin-top:4px;">+ Opção de <strong>Upgrade Vitalício (+150,00)</strong> direto no checkout</div>
             </div>
             <ul style="list-style:none; text-align:left; margin:14px 0; font-size:12px; color:#E2E8F0; display:flex; flex-direction:column; gap:8px;">
               <li>✔ Execução 100% automática na nuvem M5 na MambaTrade (Zero OTC)</li>
@@ -882,7 +882,7 @@
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--bg-card); border-radius:10px; padding:6px; text-align:center; margin-bottom:8px;">
         <div><span style="display:block; font-size:9px; color:var(--text-muted);">WIN</span><strong id="hudWins" style="font-size:12px; color:var(--green);">0</strong></div>
         <div><span style="display:block; font-size:9px; color:var(--text-muted);">LOSS</span><strong id="hudLosses" style="font-size:12px; color:var(--red);">0</strong></div>
-        <div><span style="display:block; font-size:9px; color:var(--text-muted);">SALDO</span><strong id="hudSaldo" style="font-size:12px; color:var(--gold);">R\$ 0</strong></div>
+        <div><span style="display:block; font-size:9px; color:var(--text-muted);">SALDO</span><strong id="hudSaldo" style="font-size:12px; color:var(--gold);">0</strong></div>
       </div>
 
       <div style="display:flex; gap:5px;">
@@ -922,6 +922,7 @@
       });
     }
 
+    var MOEDA = "R" + String.fromCharCode(36) + " ";
     var API_BACKEND_URL = "https://" + "intelligent-amazement-production-1e05480c" + ".up.railway.app";
     var LINK_CHECKOUT_CAKTO = "https://" + "pay." + "cakto.com.br" + "/9yhcvyn_1589730";
     var LINK_AFILIADO_MAMBA = "https://" + "r." + "ryvon.io" + "/l/1296/1320";
@@ -932,8 +933,8 @@
       { titulo: "Passo 1: Criando sua Conta Oficial na MambaTrade", desc: "Acesse a aba Corretora no menu esquerdo e clique no botão dourado 'Criar Conta na MambaTrade ↗' para abrir seu cadastro oficial com integração total.", duracao: "01:45", badge: "1. CADASTRO OFICIAL", destaque: "Botão Dourado: Criar Conta na MambaTrade ↗", acaoTexto: "Ir para Aba Corretora →", abaDestino: "corretora" },
       { titulo: "Passo 2: Conectando sua Conta e Liberando o Painel da Corretora", desc: "Na aba Corretora, digite o mesmo e-mail e senha cadastrados na MambaTrade e clique em 'Conectar Conta MambaTrade' para abrir a corretora integrada.", duracao: "01:20", badge: "2. CONEXÃO & PAINEL", destaque: "E-mail + Senha → Conectar Conta MambaTrade", acaoTexto: "Conectar Minha Conta →", abaDestino: "corretora" },
       { titulo: "Passo 3: Validando na Conta Demo (ID 58)", desc: "Antes de operar com saldo real, selecione 'Conta DEMO (ID 58)' no Auto Pilot M5 para acompanhar as entradas automáticas com total segurança.", duracao: "02:10", badge: "3. AMBIENTE DE TESTE", destaque: "Tipo de Conta: Conta DEMO (ID 58)", acaoTexto: "Abrir Auto Pilot M5 →", abaDestino: "autopilot" },
-      { titulo: "Passo 4: Configurando Banca e Mão na Aba Gerenciamento", desc: "Abra a aba Gerenciamento, informe o valor total da sua banca e defina entre 2% e 3% por entrada para calcular Mão 1, Gale 1 e Stop.", duracao: "02:35", badge: "4. GESTÃO DE CAPITAL", destaque: "Banca R\$ 200 → Mão 1: R\$ 5,00 | Gale 1: R\$ 10,00", acaoTexto: "Abrir Gerenciamento →", abaDestino: "gerenciamento" },
-      { titulo: "Passo 5: Trava Preventiva de Stop Win e Stop Loss", desc: "Ajuste seu objetivo diário (Stop Win) e limite máximo de perda (Stop Loss). O sistema bloqueia o início se o ciclo ultrapassar seu Stop Loss.", duracao: "01:50", badge: "5. BLINDAGEM DE RISCO", destaque: "Stop Win R\$ 50,00 | Stop Loss R\$ 35,00", acaoTexto: "Ajustar Limites →", abaDestino: "autopilot" },
+      { titulo: "Passo 4: Configurando Banca e Mão na Aba Gerenciamento", desc: "Abra a aba Gerenciamento, informe o valor total da sua banca e defina entre 2% e 3% por entrada para calcular Mão 1, Gale 1 e Stop.", duracao: "02:35", badge: "4. GESTÃO DE CAPITAL", destaque: "Banca 200 → Mão 1: 5,00 | Gale 1: 10,00", acaoTexto: "Abrir Gerenciamento →", abaDestino: "gerenciamento" },
+      { titulo: "Passo 5: Trava Preventiva de Stop Win e Stop Loss", desc: "Ajuste seu objetivo diário (Stop Win) e limite máximo de perda (Stop Loss). O sistema bloqueia o início se o ciclo ultrapassar seu Stop Loss.", duracao: "01:50", badge: "5. BLINDAGEM DE RISCO", destaque: "Stop Win 50,00 | Stop Loss 35,00", acaoTexto: "Ajustar Limites →", abaDestino: "autopilot" },
       { titulo: "Passo 6: Posicionando e Fixando o Robô 3D Flutuante", desc: "Arraste a janelinha flutuante do Robô Shop Gold IA para o canto desejado da tela e clique em 'FIXAR' para travar a posição.", duracao: "01:15", badge: "6. HUD FLUTUANTE", destaque: "Arrastar HUD → Clicar em FIXAR", acaoTexto: "Abrir Auto Pilot M5 →", abaDestino: "autopilot" },
       { titulo: "Passo 7: Ativando o Auto Pilot M5 (46 Ativos Auditados)", desc: "Clique em 'Iniciar Auto Pilot M5' e confirme. O motor monitora 46 ativos sem OTC na nuvem mesmo com o celular desligado.", duracao: "03:05", badge: "7. EXECUÇÃO M5", destaque: "Matriz M5 • 46 Ativos • Zero OTC", acaoTexto: "Iniciar Robô M5 →", abaDestino: "autopilot" },
       { titulo: "Passo 8: Instalando o App no Celular (Android e iPhone)", desc: "Toque em 'Instalar aplicativo' no topo da tela (ou Compartilhar -> Adicionar à Tela de Início no iPhone) para usar como app nativo.", duracao: "01:30", badge: "8. APP MOBILE PWA", destaque: "Botão Topo: Instalar Aplicativo", acaoTexto: "Ver Instruções PWA →", abaDestino: "perfil" }
@@ -1297,10 +1298,10 @@
     }, 2000);
 
     var PROVAS_SOCIAIS = [
-      "Membro VIP lucrou +R\$ 43,50 em SOL/USDT COMPRA",
-      "Membro VIP lucrou +R\$ 21,75 em AUD/CHF VENDA",
-      "Membro VIP lucrou +R\$ 87,00 em OURO COMPRA",
-      "Membro VIP lucrou +R\$ 17,40 em EUR/CHF VENDA"
+      "Membro VIP lucrou +43,50 em SOL/USDT COMPRA",
+      "Membro VIP lucrou +21,75 em AUD/CHF VENDA",
+      "Membro VIP lucrou +87,00 em OURO COMPRA",
+      "Membro VIP lucrou +17,40 em EUR/CHF VENDA"
     ];
     setInterval(function() {
       var toast = document.getElementById("toastSocial");
@@ -1386,9 +1387,9 @@
       var mao1 = Math.max(2, banca * pct);
       var gale1 = mao1 * 2;
       var stop = mao1 * 6;
-      document.getElementById("gerMao1").textContent = "R$ " + mao1.toFixed(2);
-      document.getElementById("gerGale1").textContent = "R$ " + gale1.toFixed(2);
-      document.getElementById("gerStopSug").textContent = "R$ " + stop.toFixed(2);
+      document.getElementById("gerMao1").textContent = MOEDA + mao1.toFixed(2);
+      document.getElementById("gerGale1").textContent = MOEDA + gale1.toFixed(2);
+      document.getElementById("gerStopSug").textContent = MOEDA + stop.toFixed(2);
     }
 
     function validarExposicao() {
@@ -1400,12 +1401,12 @@
       if (exposicao > stopLoss) {
         box.style.background = "rgba(220,76,62,0.16)";
         box.style.borderColor = "var(--red)";
-        box.innerHTML = "⚠️ <strong style='color:var(--red);'>ALERTA DE EXPOSIÇÃO:</strong> O ciclo completo exige <strong>R$ " + exposicao.toFixed(2) + "</strong>, ultrapassando seu Stop Loss de R$ " + stopLoss.toFixed(2) + ".";
+        box.innerHTML = "⚠️ <strong style='color:var(--red);'>ALERTA DE EXPOSIÇÃO:</strong> O ciclo completo exige <strong>" + MOEDA + exposicao.toFixed(2) + "</strong>, ultrapassando seu Stop Loss de " + MOEDA + stopLoss.toFixed(2) + ".";
         return false;
       } else {
         box.style.background = "var(--bg-dark)";
         box.style.borderColor = "var(--gold-border)";
-        box.innerHTML = "🛡 Exposição máxima por ciclo (" + (modo === "g1" ? "Entrada + G1" : "Entrada única") + "): <strong>R$ " + exposicao.toFixed(2) + "</strong>. Protegido pelo Stop Loss de R$ " + stopLoss.toFixed(2) + ".";
+        box.innerHTML = "🛡 Exposição máxima por ciclo (" + (modo === "g1" ? "Entrada + G1" : "Entrada única") + "): <strong>" + MOEDA + exposicao.toFixed(2) + "</strong>. Protegido pelo Stop Loss de " + MOEDA + stopLoss.toFixed(2) + ".";
         return true;
       }
     }
@@ -1432,8 +1433,8 @@
         document.getElementById("confirmRoboTexto").textContent = "Deseja realmente ativar o Auto Pilot M5 agora? O robô operará automaticamente na nuvem mesmo se você fechar o navegador ou bloquear o celular.";
         document.getElementById("confirmRoboResumo").innerHTML =
           "• <strong>Conta:</strong> " + contaTxt + "<br/>" +
-          "• <strong>Entrada Base:</strong> R$ " + entrada + "<br/>" +
-          "• <strong>Travas Automáticas:</strong> Stop Win R$ " + stopWin + " | Stop Loss R$ " + stopLoss;
+          "• <strong>Entrada Base:</strong> " + MOEDA + entrada + "<br/>" +
+          "• <strong>Travas Automáticas:</strong> Stop Win " + MOEDA + stopWin + " | Stop Loss " + MOEDA + stopLoss;
         var btnOk = document.getElementById("btnConfirmarAcaoRobo");
         btnOk.textContent = "Sim, Ativar Robô";
         btnOk.style.background = "";
@@ -1502,10 +1503,5 @@
         btn.textContent = "▶ Iniciar Auto Pilot M5";
         btn.style.background = "";
         btn.style.color = "";
-        beam.classList.add("hidden");
-        statusTxt.textContent = "PAUSADO";
-        hudStatus.textContent = "STANDBY M5";
-      }
-    }
+        beam.
 
-    function dispararCometaEC
