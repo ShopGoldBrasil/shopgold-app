@@ -914,13 +914,13 @@
   </div>
 
   <script>
-    const API_BACKEND_URL = "https://" + "intelligent-amazement-production-1e05480c" + ".up.railway.app";
-    const LINK_CHECKOUT_CAKTO = "https://" + "pay." + "cakto.com.br" + "/9yhcvyn_1589730";
-    const LINK_AFILIADO_MAMBA = "https://" + "r." + "ryvon.io" + "/l/1296/1320";
-    const APP_MAMBA_URL = "https://" + "app." + "mambatrade.com";
-    const LINK_WHATSAPP_SUPORTE = "https://" + "wa.me" + "/5511927925204?text=Ol%C3%A1!%20Preciso%20de%20suporte%20na%20plataforma%20Shop%20Gold%20Brasil%20IA.";
+    var API_BACKEND_URL = "https://" + "intelligent-amazement-production-1e05480c" + ".up.railway.app";
+    var LINK_CHECKOUT_CAKTO = "https://" + "pay." + "cakto.com.br" + "/9yhcvyn_1589730";
+    var LINK_AFILIADO_MAMBA = "https://" + "r." + "ryvon.io" + "/l/1296/1320";
+    var APP_MAMBA_URL = "https://" + "app." + "mambatrade.com";
+    var LINK_WHATSAPP_SUPORTE = "https://" + "wa.me" + "/5511927925204?text=Ol%C3%A1!%20Preciso%20de%20suporte%20na%20plataforma%20Shop%20Gold%20Brasil%20IA.";
 
-    const AULAS_TUTORIAIS = [
+    var AULAS_TUTORIAIS = [
       { titulo: "Passo 1: Criando sua Conta Oficial na MambaTrade", desc: "Acesse a aba Corretora no menu esquerdo e clique no botão dourado 'Criar Conta na MambaTrade ↗' para abrir seu cadastro oficial com integração total.", duracao: "01:45", badge: "1. CADASTRO OFICIAL", destaque: "Botão Dourado: Criar Conta na MambaTrade ↗", acaoTexto: "Ir para Aba Corretora →", abaDestino: "corretora" },
       { titulo: "Passo 2: Conectando sua Conta e Liberando o Painel da Corretora", desc: "Na aba Corretora, digite o mesmo e-mail e senha cadastrados na MambaTrade e clique em 'Conectar Conta MambaTrade' para abrir a corretora integrada.", duracao: "01:20", badge: "2. CONEXÃO & PAINEL", destaque: "E-mail + Senha → Conectar Conta MambaTrade", acaoTexto: "Conectar Minha Conta →", abaDestino: "corretora" },
       { titulo: "Passo 3: Validando na Conta Demo (ID 58)", desc: "Antes de operar com saldo real, selecione 'Conta DEMO (ID 58)' no Auto Pilot M5 para acompanhar as entradas automáticas com total segurança.", duracao: "02:10", badge: "3. AMBIENTE DE TESTE", destaque: "Tipo de Conta: Conta DEMO (ID 58)", acaoTexto: "Abrir Auto Pilot M5 →", abaDestino: "autopilot" },
@@ -931,28 +931,28 @@
       { titulo: "Passo 8: Instalando o App no Celular (Android e iPhone)", desc: "Toque em 'Instalar aplicativo' no topo da tela (ou Compartilhar -> Adicionar à Tela de Início no iPhone) para usar como app nativo.", duracao: "01:30", badge: "8. APP MOBILE PWA", destaque: "Botão Topo: Instalar Aplicativo", acaoTexto: "Ver Instruções PWA →", abaDestino: "perfil" }
     ];
 
-    const CATALOGO_46 = [
+    var CATALOGO_46 = [
       "BTCUSDT","ADAUSDT","BNBUSDT","XRPUSDT","ETHUSDT","SOLUSDT","AVAXUSDT","DOGEUSDT","SUIUSDT","LINKUSDT","XPLUSDT","XLMUSDT",
       "OURO (XAUUSD)","PRATA (XAGUSD)","PETROLEO (USOIL)","COBRE (COPPER)",
       "EURUSD","EURGBP","AUDJPY","EURJPY","GBPUSD","AUDCAD","USDCAD","NZDUSD","CADJPY","CHFJPY","EURNZD","USDJPY","EURCHF","GBPJPY","GBPCHF","NZDJPY","EURCAD","NZDCHF","GBPAUD","USDCHF","AUDNZD","GBPCAD","AUDUSD","GBPNZD","CADCHF","AUDCHF","EURAUD","NZDCAD","USDSGD","BTCUSD"
     ];
 
-    let usuarioAtual = null;
-    let ativosAtivos = new Set(CATALOGO_46);
-    let roboLigado = false, hudFixado = false, contaConectada = false, splitAberto = false;
-    let wins = 0, losses = 0, lucroDia = 0, indiceRadar = 0;
-    let timerOverlayInterval = null;
+    var usuarioAtual = null;
+    var ativosAtivos = new Set(CATALOGO_46);
+    var roboLigado = false, hudFixado = false, contaConectada = false, splitAberto = false;
+    var wins = 0, losses = 0, lucroDia = 0, indiceRadar = 0;
+    var timerOverlayInterval = null;
 
     function inicializarSistema() {
-      ["btnCheckoutModal", "btnCheckoutDashboard", "btnAssinarCakto"].forEach((id) => {
-        const el = document.getElementById(id);
+      ["btnCheckoutModal", "btnCheckoutDashboard", "btnAssinarCakto"].forEach(function(id) {
+        var el = document.getElementById(id);
         if (el) el.href = LINK_CHECKOUT_CAKTO;
       });
-      ["linkSuporteAuth", "linkSuporteSidebar", "linkSuporteDashboard", "btnSuportePerfil"].forEach((id) => {
-        const el = document.getElementById(id);
+      ["linkSuporteAuth", "linkSuporteSidebar", "linkSuporteDashboard", "btnSuportePerfil"].forEach(function(id) {
+        var el = document.getElementById(id);
         if (el) el.href = LINK_WHATSAPP_SUPORTE;
       });
-      const btnTelaCheia = document.getElementById("btnTelaCheiaMamba");
+      var btnTelaCheia = document.getElementById("btnTelaCheiaMamba");
       if (btnTelaCheia) btnTelaCheia.href = APP_MAMBA_URL;
 
       montarTutoriais();
@@ -961,7 +961,7 @@
       calcularTabelaGerenciamento();
       iniciarDivisorArrastavel();
 
-      const emailSalvo = localStorage.getItem("sg_user_email");
+      var emailSalvo = localStorage.getItem("sg_user_email");
       if (emailSalvo) {
         carregarSessaoUsuario(emailSalvo);
       }
@@ -975,24 +975,24 @@
     }
 
     async function executarCadastro() {
-      const nome = document.getElementById("cadNome").value.trim();
-      const sobrenome = document.getElementById("cadSobrenome").value.trim();
-      const whatsapp = document.getElementById("cadWhatsapp").value.trim();
-      const email = document.getElementById("cadEmail").value.trim().toLowerCase();
-      const senha = document.getElementById("cadSenha").value.trim();
+      var nome = document.getElementById("cadNome").value.trim();
+      var sobrenome = document.getElementById("cadSobrenome").value.trim();
+      var whatsapp = document.getElementById("cadWhatsapp").value.trim();
+      var email = document.getElementById("cadEmail").value.trim().toLowerCase();
+      var senha = document.getElementById("cadSenha").value.trim();
       if (!nome || !email || !senha) {
         alert("Preencha Nome, E-mail e Senha para criar sua conta.");
         return;
       }
-      const btn = document.getElementById("btnFazerCadastro");
+      var btn = document.getElementById("btnFazerCadastro");
       btn.textContent = "Criando conta...";
       try {
-        const resp = await fetch(`${API_BACKEND_URL}/api/cadastro`, {
+        var resp = await fetch(API_BACKEND_URL + "/api/cadastro", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nome, sobrenome, whatsapp, email, senha })
+          body: JSON.stringify({ nome: nome, sobrenome: sobrenome, whatsapp: whatsapp, email: email, senha: senha })
         });
-        const data = await resp.json();
+        var data = await resp.json();
         if (!resp.ok) throw new Error(data.detail || "Erro ao cadastrar.");
         localStorage.setItem("sg_user_email", data.user.email);
         aplicarDadosUsuario(data.user);
@@ -1004,21 +1004,21 @@
     }
 
     async function executarLogin() {
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const senha = document.getElementById("loginSenha").value.trim();
+      var email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      var senha = document.getElementById("loginSenha").value.trim();
       if (!email || !senha) {
         alert("Digite seu e-mail e senha.");
         return;
       }
-      const btn = document.getElementById("btnFazerLogin");
+      var btn = document.getElementById("btnFazerLogin");
       btn.textContent = "Entrando...";
       try {
-        const resp = await fetch(`${API_BACKEND_URL}/api/login`, {
+        var resp = await fetch(API_BACKEND_URL + "/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, senha })
+          body: JSON.stringify({ email: email, senha: senha })
         });
-        const data = await resp.json();
+        var data = await resp.json();
         if (!resp.ok) throw new Error(data.detail || "E-mail ou senha incorretos.");
         localStorage.setItem("sg_user_email", data.user.email);
         aplicarDadosUsuario(data.user);
@@ -1031,9 +1031,9 @@
 
     async function carregarSessaoUsuario(email) {
       try {
-        const resp = await fetch(`${API_BACKEND_URL}/api/me?email=${encodeURIComponent(email)}`);
+        var resp = await fetch(API_BACKEND_URL + "/api/me?email=" + encodeURIComponent(email));
         if (!resp.ok) return;
-        const data = await resp.json();
+        var data = await resp.json();
         if (data.ok && data.user) aplicarDadosUsuario(data.user);
       } catch (e) {}
     }
@@ -1043,9 +1043,9 @@
       await carregarSessaoUsuario(usuarioAtual.email);
       if (usuarioAtual.licenca_ativa) {
         fecharModalBloqueio();
-        alert("✅ Licença Oficial ATIVA! Todas as funções do Robô Shop Gold IA foram liberadas.");
+        alert("Licença Oficial ATIVA! Todas as funções do Robô Shop Gold IA foram liberadas.");
       } else {
-        alert("⏳ Ainda não identificamos o pagamento aprovado para o e-mail " + usuarioAtual.email + ". Assim que o Pix/Cartão for aprovado na Cakto, clique novamente aqui.");
+        alert("Ainda não identificamos o pagamento aprovado para o e-mail " + usuarioAtual.email + ". Assim que o Pix/Cartão for aprovado na Cakto, clique novamente aqui.");
       }
     }
 
@@ -1053,7 +1053,7 @@
       usuarioAtual = u;
       document.getElementById("authScreen").classList.add("hidden");
 
-      const nomeCompleto = `${u.nome} ${u.sobrenome || ""}`.trim();
+      var nomeCompleto = (u.nome + " " + (u.sobrenome || "")).trim();
       document.getElementById("sidebarNomeUsuario").textContent = nomeCompleto || "SHOP GOLD IA";
       document.getElementById("perfNome").value = u.nome || "";
       document.getElementById("perfSobrenome").value = u.sobrenome || "";
@@ -1066,13 +1066,13 @@
         document.getElementById("perfilAvatarPreview").src = u.avatar_url;
       }
 
-      const badgeSide = document.getElementById("badgeLicencaSidebar");
-      const badgeMob = document.getElementById("badgeLicencaMobile");
-      const ofertaDash = document.getElementById("bannerOfertaDashboard");
-      const perfLicTxt = document.getElementById("perfilStatusLicencaTexto");
+      var badgeSide = document.getElementById("badgeLicencaSidebar");
+      var badgeMob = document.getElementById("badgeLicencaMobile");
+      var ofertaDash = document.getElementById("bannerOfertaDashboard");
+      var perfLicTxt = document.getElementById("perfilStatusLicencaTexto");
 
       if (u.licenca_ativa) {
-        const label = u.vitalicio ? "LICENÇA VITALÍCIA" : `ATIVA (${u.dias_restantes}d)`;
+        var label = u.vitalicio ? "LICENÇA VITALÍCIA" : "ATIVA (" + u.dias_restantes + "d)";
         badgeSide.textContent = label;
         badgeSide.style.background = "rgba(18,184,62,0.2)";
         badgeSide.style.color = "var(--green)";
@@ -1080,7 +1080,7 @@
         badgeMob.style.background = "rgba(18,184,62,0.2)";
         badgeMob.style.color = "var(--green)";
         ofertaDash.style.display = "none";
-        perfLicTxt.innerHTML = `Status da Licença: <strong style="color:var(--green);">${u.vitalicio ? "Vitalícia Ativa" : `Anual Ativa (${u.dias_restantes} dias restantes)`}</strong>`;
+        perfLicTxt.innerHTML = "Status da Licença: <strong style='color:var(--green);'>" + (u.vitalicio ? "Vitalícia Ativa" : "Anual Ativa (" + u.dias_restantes + " dias restantes)") + "</strong>";
       } else {
         badgeSide.textContent = "LICENÇA INATIVA";
         badgeSide.style.background = "rgba(220,76,62,0.2)";
@@ -1089,7 +1089,7 @@
         badgeMob.style.background = "rgba(220,76,62,0.2)";
         badgeMob.style.color = "var(--red)";
         ofertaDash.style.display = "block";
-        perfLicTxt.innerHTML = `Status da Licença: <strong style="color:var(--red);">Inativa (Modo Vitrine)</strong>`;
+        perfLicTxt.innerHTML = "Status da Licença: <strong style='color:var(--red);'>Inativa (Modo Vitrine)</strong>";
       }
 
       if (u.mamba_conectada) {
@@ -1139,11 +1139,11 @@
     }
 
     function trocarFotoPerfil(event) {
-      const file = event.target.files[0];
+      var file = event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
+      var reader = new FileReader();
       reader.onload = function(e) {
-        const base64 = e.target.result;
+        var base64 = e.target.result;
         document.getElementById("perfilAvatarPreview").src = base64;
         document.getElementById("sidebarAvatarImg").src = base64;
       };
@@ -1152,17 +1152,17 @@
 
     async function salvarPerfilServidor() {
       if (!usuarioAtual) return;
-      const nome = document.getElementById("perfNome").value.trim();
-      const sobrenome = document.getElementById("perfSobrenome").value.trim();
-      const whatsapp = document.getElementById("perfWhatsapp").value.trim();
-      const avatar_url = document.getElementById("perfilAvatarPreview").src;
+      var nome = document.getElementById("perfNome").value.trim();
+      var sobrenome = document.getElementById("perfSobrenome").value.trim();
+      var whatsapp = document.getElementById("perfWhatsapp").value.trim();
+      var avatar_url = document.getElementById("perfilAvatarPreview").src;
       try {
-        const resp = await fetch(`${API_BACKEND_URL}/api/perfil`, {
+        var resp = await fetch(API_BACKEND_URL + "/api/perfil", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: usuarioAtual.email, nome, sobrenome, whatsapp, avatar_url })
+          body: JSON.stringify({ email: usuarioAtual.email, nome: nome, sobrenome: sobrenome, whatsapp: whatsapp, avatar_url: avatar_url })
         });
-        const data = await resp.json();
+        var data = await resp.json();
         if (data.ok) {
           aplicarDadosUsuario(data.user);
           alert("Perfil atualizado com sucesso!");
@@ -1179,33 +1179,30 @@
 
     function renderizarAulaNoPlayer(aula) {
       document.getElementById("aulaTituloAtual").textContent = aula.titulo;
-      const frame = document.getElementById("aulaVideoFrame");
-      frame.innerHTML = `
-        <div style="width:100%; max-width:520px; background:linear-gradient(145deg,#11161F,#192231); border:1px solid var(--gold-border); border-radius:12px; padding:16px; text-align:left; box-shadow:0 10px 28px rgba(0,0,0,0.65);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span style="background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-border); font-size:10px; font-weight:900; padding:3px 9px; border-radius:99px;">${aula.badge}</span>
-            <span style="color:#12B83E; font-size:11px; font-weight:800;">● GUIA INTERATIVO (${aula.duracao})</span>
-          </div>
-          <div style="background:var(--bg-input); border-left:3px solid var(--gold); padding:10px 12px; border-radius:8px; font-size:12px; font-weight:800; color:#FFF; margin-bottom:10px;">
-            🎯 ${aula.destaque}
-          </div>
-          <p style="font-size:12px; color:#CBD5E1; line-height:1.5; margin-bottom:12px;">${aula.desc}</p>
-          <button onclick="mudarAba('${aula.abaDestino}')" class="btn-gold" style="padding:8px 14px; font-size:11.5px;">${aula.acaoTexto}</button>
-        </div>
-      `;
+      var frame = document.getElementById("aulaVideoFrame");
+      frame.innerHTML =
+        "<div style='width:100%; max-width:520px; background:linear-gradient(145deg,#11161F,#192231); border:1px solid var(--gold-border); border-radius:12px; padding:16px; text-align:left; box-shadow:0 10px 28px rgba(0,0,0,0.65);'>" +
+          "<div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;'>" +
+            "<span style='background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-border); font-size:10px; font-weight:900; padding:3px 9px; border-radius:99px;'>" + aula.badge + "</span>" +
+            "<span style='color:#12B83E; font-size:11px; font-weight:800;'>● GUIA INTERATIVO (" + aula.duracao + ")</span>" +
+          "</div>" +
+          "<div style='background:var(--bg-input); border-left:3px solid var(--gold); padding:10px 12px; border-radius:8px; font-size:12px; font-weight:800; color:#FFF; margin-bottom:10px;'>🎯 " + aula.destaque + "</div>" +
+          "<p style='font-size:12px; color:#CBD5E1; line-height:1.5; margin-bottom:12px;'>" + aula.desc + "</p>" +
+          "<button onclick=\"mudarAba('" + aula.abaDestino + "')\" class='btn-gold' style='padding:8px 14px; font-size:11.5px;'>" + aula.acaoTexto + "</button>" +
+        "</div>";
     }
 
     function montarTutoriais() {
-      const lista = document.getElementById("listaPassosTutoriais");
+      var lista = document.getElementById("listaPassosTutoriais");
       if (!lista) return;
       lista.innerHTML = "";
       renderizarAulaNoPlayer(AULAS_TUTORIAIS[0]);
-      AULAS_TUTORIAIS.forEach((aula, idx) => {
-        const div = document.createElement("div");
+      AULAS_TUTORIAIS.forEach(function(aula, idx) {
+        var div = document.createElement("div");
         div.className = "tutorial-step" + (idx === 0 ? " active" : "");
-        div.innerHTML = `<span><strong>${aula.titulo}</strong></span><span style="color:var(--gold); font-size:11px; font-weight:800;">▶ ${aula.duracao}</span>`;
-        div.onclick = () => {
-          document.querySelectorAll(".tutorial-step").forEach((el) => el.classList.remove("active"));
+        div.innerHTML = "<span><strong>" + aula.titulo + "</strong></span><span style='color:var(--gold); font-size:11px; font-weight:800;'>▶ " + aula.duracao + "</span>";
+        div.onclick = function() {
+          document.querySelectorAll(".tutorial-step").forEach(function(el) { el.classList.remove("active"); });
           div.classList.add("active");
           renderizarAulaNoPlayer(aula);
           document.getElementById("playerAulaBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1215,27 +1212,27 @@
     }
 
     function iniciarDivisorArrastavel() {
-      const resizer = document.getElementById("splitResizer");
-      const rightPane = document.getElementById("splitBrokerPanel");
-      const container = document.getElementById("workspaceWrap");
-      const iframe = document.getElementById("iframeGraficoM5");
+      var resizer = document.getElementById("splitResizer");
+      var rightPane = document.getElementById("splitBrokerPanel");
+      var container = document.getElementById("workspaceWrap");
+      var iframe = document.getElementById("iframeGraficoM5");
       if (!resizer || !rightPane || !container) return;
 
-      let redimensionando = false;
-      resizer.addEventListener("mousedown", (e) => {
+      var redimensionando = false;
+      resizer.addEventListener("mousedown", function(e) {
         e.preventDefault();
         redimensionando = true;
         resizer.classList.add("dragging");
         if (iframe) iframe.style.pointerEvents = "none";
       });
-      window.addEventListener("mousemove", (e) => {
+      window.addEventListener("mousemove", function(e) {
         if (!redimensionando) return;
-        const rect = container.getBoundingClientRect();
-        const novaLarguraDireita = rect.right - e.clientX;
-        const pct = Math.max(25, Math.min(75, (novaLarguraDireita / rect.width) * 100));
+        var rect = container.getBoundingClientRect();
+        var novaLarguraDireita = rect.right - e.clientX;
+        var pct = Math.max(25, Math.min(75, (novaLarguraDireita / rect.width) * 100));
         rightPane.style.width = pct + "%";
       });
-      window.addEventListener("mouseup", () => {
+      window.addEventListener("mouseup", function() {
         if (!redimensionando) return;
         redimensionando = false;
         resizer.classList.remove("dragging");
@@ -1244,7 +1241,7 @@
     }
 
     function carregarCorretoraSplit() {
-      const iframe = document.getElementById("iframeGraficoM5");
+      var iframe = document.getElementById("iframeGraficoM5");
       if (iframe && iframe.src === "about:blank") {
         iframe.src = APP_MAMBA_URL;
       }
@@ -1258,9 +1255,9 @@
         return;
       }
       splitAberto = !splitAberto;
-      const panel = document.getElementById("splitBrokerPanel");
-      const resizer = document.getElementById("splitResizer");
-      const btn = document.getElementById("btnToggleSplit");
+      var panel = document.getElementById("splitBrokerPanel");
+      var resizer = document.getElementById("splitResizer");
+      var btn = document.getElementById("btnToggleSplit");
       if (splitAberto) {
         panel.classList.remove("hidden");
         resizer.classList.remove("hidden");
@@ -1273,49 +1270,49 @@
       }
     }
 
-    setInterval(() => {
-      const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+    setInterval(function() {
+      var agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
       document.getElementById("relogioBr").textContent = agora.toTimeString().split(" ")[0];
-      const minRest = 59 - agora.getMinutes();
-      const segRest = 59 - agora.getSeconds();
-      const elFaixa = document.getElementById("contadorFaixaHora");
-      if (elFaixa) elFaixa.textContent = `${String(minRest).padStart(2, "0")}M : ${String(segRest).padStart(2, "0")}S`;
+      var minRest = 59 - agora.getMinutes();
+      var segRest = 59 - agora.getSeconds();
+      var elFaixa = document.getElementById("contadorFaixaHora");
+      if (elFaixa) elFaixa.textContent = String(minRest).padStart(2, "0") + "M : " + String(segRest).padStart(2, "0") + "S";
     }, 1000);
 
-    setInterval(() => {
-      const tags = document.querySelectorAll(".orbit-tag");
-      tags.forEach((tag, i) => {
-        const ativo = CATALOGO_46[(indiceRadar + i * 5) % CATALOGO_46.length];
+    setInterval(function() {
+      var tags = document.querySelectorAll(".orbit-tag");
+      tags.forEach(function(tag, i) {
+        var ativo = CATALOGO_46[(indiceRadar + i * 5) % CATALOGO_46.length];
         tag.textContent = ativo.split(" ")[0];
       });
       indiceRadar = (indiceRadar + 1) % CATALOGO_46.length;
     }, 2000);
 
-    const PROVAS_SOCIAIS = [
+    var PROVAS_SOCIAIS = [
       "Membro VIP lucrou +R\$ 43,50 em SOL/USDT COMPRA",
       "Membro VIP lucrou +R\$ 21,75 em AUD/CHF VENDA",
       "Membro VIP lucrou +R\$ 87,00 em OURO COMPRA",
       "Membro VIP lucrou +R\$ 17,40 em EUR/CHF VENDA"
     ];
-    setInterval(() => {
-      const toast = document.getElementById("toastSocial");
-      const txt = document.getElementById("toastSocialTexto");
+    setInterval(function() {
+      var toast = document.getElementById("toastSocial");
+      var txt = document.getElementById("toastSocialTexto");
       if (!toast || !txt) return;
       txt.textContent = PROVAS_SOCIAIS[Math.floor(Math.random() * PROVAS_SOCIAIS.length)];
       toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 4500);
+      setTimeout(function() { toast.classList.add("hidden"); }, 4500);
     }, 18000);
 
     function mudarAba(aba) {
-      document.querySelectorAll(".tab-content").forEach((el) => el.classList.add("hidden"));
-      const alvo = document.getElementById("tab-" + aba);
+      document.querySelectorAll(".tab-content").forEach(function(el) { el.classList.add("hidden"); });
+      var alvo = document.getElementById("tab-" + aba);
       if (alvo) alvo.classList.remove("hidden");
-      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
-      const activeBtn = document.getElementById("nav-" + aba);
+      document.querySelectorAll(".nav-btn").forEach(function(btn) { btn.classList.remove("active"); });
+      var activeBtn = document.getElementById("nav-" + aba);
       if (activeBtn) activeBtn.classList.add("active");
 
-      const panel = document.getElementById("splitBrokerPanel");
-      const resizer = document.getElementById("splitResizer");
+      var panel = document.getElementById("splitBrokerPanel");
+      var resizer = document.getElementById("splitResizer");
       if (aba === "autopilot" && contaConectada && splitAberto) {
         panel.classList.remove("hidden");
         resizer.classList.remove("hidden");
@@ -1331,9 +1328,9 @@
 
     async function alternarConexaoCorretora() {
       if (!exigirLicencaAtiva()) return;
-      const email = document.getElementById("inpEmailMamba").value.trim();
-      const senha = document.getElementById("inpSenhaMamba").value.trim();
-      const btn = document.getElementById("btnConectarMamba");
+      var email = document.getElementById("inpEmailMamba").value.trim();
+      var senha = document.getElementById("inpSenhaMamba").value.trim();
+      var btn = document.getElementById("btnConectarMamba");
 
       if (!contaConectada) {
         if (!email || !senha) {
@@ -1342,12 +1339,12 @@
         }
         btn.textContent = "Conectando...";
         try {
-          const resp = await fetch(`${API_BACKEND_URL}/api/mamba/conectar`, {
+          var resp = await fetch(API_BACKEND_URL + "/api/mamba/conectar", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: usuarioAtual.email, mamba_email: email, mamba_senha: senha })
           });
-          const data = await resp.json();
+          var data = await resp.json();
           if (!resp.ok) throw new Error(data.detail || "Erro ao conectar.");
           aplicarDadosUsuario(data.user);
           document.getElementById("btnToggleSplit").textContent = "◫ Ocultar Corretora";
@@ -1358,7 +1355,7 @@
           btn.textContent = contaConectada ? "Desvincular conta" : "Conectar Conta MambaTrade";
         }
       } else {
-        await fetch(`${API_BACKEND_URL}/api/mamba/desconectar?email=${encodeURIComponent(usuarioAtual.email)}`, { method: "POST" });
+        await fetch(API_BACKEND_URL + "/api/mamba/desconectar?email=" + encodeURIComponent(usuarioAtual.email), { method: "POST" });
         contaConectada = false;
         splitAberto = false;
         document.getElementById("formLoginCorretora").style.display = "flex";
@@ -1376,36 +1373,35 @@
     }
 
     function calcularTabelaGerenciamento() {
-      const banca = parseFloat(document.getElementById("gerBancaTotal").value) || 200;
-      const pct = (parseFloat(document.getElementById("gerPctEntrada").value) || 2.5) / 100;
-      const mao1 = Math.max(2, banca * pct);
-      const gale1 = mao1 * 2;
-      const stop = mao1 * 6;
-      document.getElementById("gerMao1").textContent = `R$ ${mao1.toFixed(2)}`;
-      document.getElementById("gerGale1").textContent = `R$ ${gale1.toFixed(2)}`;
-      document.getElementById("gerStopSug").textContent = `R$ ${stop.toFixed(2)}`;
+      var banca = parseFloat(document.getElementById("gerBancaTotal").value) || 200;
+      var pct = (parseFloat(document.getElementById("gerPctEntrada").value) || 2.5) / 100;
+      var mao1 = Math.max(2, banca * pct);
+      var gale1 = mao1 * 2;
+      var stop = mao1 * 6;
+      document.getElementById("gerMao1").textContent = "R$ " + mao1.toFixed(2);
+      document.getElementById("gerGale1").textContent = "R$ " + gale1.toFixed(2);
+      document.getElementById("gerStopSug").textContent = "R$ " + stop.toFixed(2);
     }
 
     function validarExposicao() {
-      const entrada = parseFloat(document.getElementById("inpEntrada").value) || 0;
-      const modo = document.getElementById("selModo").value;
-      const stopLoss = parseFloat(document.getElementById("inpStopLoss").value) || 0;
-      const box = document.getElementById("alertaExposicao");
-      const exposicao = modo === "g1" ? entrada * 3 : entrada;
+      var entrada = parseFloat(document.getElementById("inpEntrada").value) || 0;
+      var modo = document.getElementById("selModo").value;
+      var stopLoss = parseFloat(document.getElementById("inpStopLoss").value) || 0;
+      var box = document.getElementById("alertaExposicao");
+      var exposicao = modo === "g1" ? entrada * 3 : entrada;
       if (exposicao > stopLoss) {
         box.style.background = "rgba(220,76,62,0.16)";
         box.style.borderColor = "var(--red)";
-        box.innerHTML = `⚠️ <strong style="color:var(--red);">ALERTA DE EXPOSIÇÃO:</strong> O ciclo completo exige <strong>R$ ${exposicao.toFixed(2)}</strong>, ultrapassando seu Stop Loss de R$ ${stopLoss.toFixed(2)}.`;
+        box.innerHTML = "⚠️ <strong style='color:var(--red);'>ALERTA DE EXPOSIÇÃO:</strong> O ciclo completo exige <strong>R$ " + exposicao.toFixed(2) + "</strong>, ultrapassando seu Stop Loss de R$ " + stopLoss.toFixed(2) + ".";
         return false;
       } else {
         box.style.background = "var(--bg-dark)";
         box.style.borderColor = "var(--gold-border)";
-        box.innerHTML = `🛡 Exposição máxima por ciclo (${modo === "g1" ? "Entrada + G1" : "Entrada única"}): <strong>R$ ${exposicao.toFixed(2)}</strong>. Protegido pelo Stop Loss de R$ ${stopLoss.toFixed(2)}.`;
+        box.innerHTML = "🛡 Exposição máxima por ciclo (" + (modo === "g1" ? "Entrada + G1" : "Entrada única") + "): <strong>R$ " + exposicao.toFixed(2) + "</strong>. Protegido pelo Stop Loss de R$ " + stopLoss.toFixed(2) + ".";
         return true;
       }
     }
 
-    // DUPLA CONFIRMAÇÃO ANTES DE ATIVAR OU PAUSAR O ROBÔ
     function solicitarConfirmacaoRobo() {
       if (!exigirLicencaAtiva()) return;
       if (!roboLigado) {
@@ -1418,24 +1414,23 @@
           alert("Ajuste o valor da entrada ou o Stop Loss antes de iniciar o Auto Pilot.");
           return;
         }
-        const contaTxt = document.getElementById("selConta").value === "58" ? "Conta DEMO (ID 58)" : "Conta REAL";
-        const entrada = parseFloat(document.getElementById("inpEntrada").value || 5).toFixed(2);
-        const stopWin = parseFloat(document.getElementById("inpStopWin").value || 50).toFixed(2);
-        const stopLoss = parseFloat(document.getElementById("inpStopLoss").value || 35).toFixed(2);
+        var contaTxt = document.getElementById("selConta").value === "58" ? "Conta DEMO (ID 58)" : "Conta REAL";
+        var entrada = parseFloat(document.getElementById("inpEntrada").value || 5).toFixed(2);
+        var stopWin = parseFloat(document.getElementById("inpStopWin").value || 50).toFixed(2);
+        var stopLoss = parseFloat(document.getElementById("inpStopLoss").value || 35).toFixed(2);
 
         document.getElementById("confirmRoboTitulo").textContent = "Confirmar Ativação do Auto Pilot M5";
         document.getElementById("confirmRoboTitulo").style.color = "var(--gold)";
         document.getElementById("confirmRoboTexto").textContent = "Deseja realmente ativar o Auto Pilot M5 agora? O robô operará automaticamente na nuvem mesmo se você fechar o navegador ou bloquear o celular.";
-        document.getElementById("confirmRoboResumo").innerHTML = `
-          • <strong>Conta:</strong> ${contaTxt}<br/>
-          • <strong>Entrada Base:</strong> R$ ${entrada}<br/>
-          • <strong>Travas Automáticas:</strong> Stop Win R$ ${stopWin} | Stop Loss R$ ${stopLoss}
-        `;
-        const btnOk = document.getElementById("btnConfirmarAcaoRobo");
+        document.getElementById("confirmRoboResumo").innerHTML =
+          "• <strong>Conta:</strong> " + contaTxt + "<br/>" +
+          "• <strong>Entrada Base:</strong> R$ " + entrada + "<br/>" +
+          "• <strong>Travas Automáticas:</strong> Stop Win R$ " + stopWin + " | Stop Loss R$ " + stopLoss;
+        var btnOk = document.getElementById("btnConfirmarAcaoRobo");
         btnOk.textContent = "Sim, Ativar Robô";
         btnOk.style.background = "";
         btnOk.style.color = "";
-        btnOk.onclick = () => {
+        btnOk.onclick = function() {
           fecharModalConfirmarRobo();
           confirmarToggleRobo(true);
         };
@@ -1443,12 +1438,12 @@
         document.getElementById("confirmRoboTitulo").textContent = "Confirmar Pausa do Auto Pilot M5";
         document.getElementById("confirmRoboTitulo").style.color = "var(--red)";
         document.getElementById("confirmRoboTexto").textContent = "Deseja realmente pausar o Auto Pilot M5 agora? Novas entradas automáticas serão interrompidas até que você ative novamente.";
-        document.getElementById("confirmRoboResumo").innerHTML = `• O motor na nuvem deixará de disparar novas ordens na sua conta MambaTrade imediatamente.`;
-        const btnOk = document.getElementById("btnConfirmarAcaoRobo");
+        document.getElementById("confirmRoboResumo").innerHTML = "• O motor na nuvem deixará de disparar novas ordens na sua conta MambaTrade imediatamente.";
+        var btnOk = document.getElementById("btnConfirmarAcaoRobo");
         btnOk.textContent = "Sim, Pausar Robô";
         btnOk.style.background = "var(--red)";
         btnOk.style.color = "#FFF";
-        btnOk.onclick = () => {
+        btnOk.onclick = function() {
           fecharModalConfirmarRobo();
           confirmarToggleRobo(false);
         };
@@ -1462,7 +1457,7 @@
 
     async function confirmarToggleRobo(ligar) {
       try {
-        await fetch(`${API_BACKEND_URL}/api/robo/config`, {
+        await fetch(API_BACKEND_URL + "/api/robo/config", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -1483,10 +1478,10 @@
 
     function atualizarEstadoVisualRobo(ligar) {
       roboLigado = ligar;
-      const btn = document.getElementById("btnToggleRobo");
-      const beam = document.getElementById("radarSweepBeam");
-      const statusTxt = document.getElementById("statusTexto");
-      const hudStatus = document.getElementById("hudStatusTexto");
+      var btn = document.getElementById("btnToggleRobo");
+      var beam = document.getElementById("radarSweepBeam");
+      var statusTxt = document.getElementById("statusTexto");
+      var hudStatus = document.getElementById("hudStatusTexto");
 
       if (roboLigado) {
         btn.textContent = "⏹ Pausar Auto Pilot";
@@ -1505,19 +1500,9 @@
       }
     }
 
-    // FEIXE DE LUZ (COMETA) + CARD QUADRADO EM 2 FASES SOBRE O PAINEL DA CORRETORA
     function dispararCometaECardSinal(ativo, direcao, entrada, probabilidade) {
-      const panel = document.getElementById("splitBrokerPanel");
-      const resizer = document.getElementById("splitResizer");
+      var panel = document.getElementById("splitBrokerPanel");
+      var resizer = document.getElementById("splitResizer");
       if (panel.classList.contains("hidden")) {
         panel.classList.remove("hidden");
-        resizer.classList.remove("hidden");
-        carregarCorretoraSplit();
-      }
-
-      const cometa = document.getElementById("cometaBeam");
-      const card = document.getElementById("sinalOverlayCard");
-      const isCall = direcao === "COMPRA";
-
-      cometa.className = "cometa-beam";
-      
+        resizer.classList.remove
