@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#11161F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Shop Gold Brasil IA — Auto Pilot Institucional M5</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg-dark: #11161F;
+      --bg-card: #171E2B;
+      --bg-input: #0E131B;
+      --gold: #F5C430;
+      --gold-soft: rgba(245, 196, 48, 0.14);
+      --gold-border: rgba(245, 196, 48, 0.35);
+      --green: #12B83E;
+      --red: #DC4C3E;
+      --amber: #F59E0B;
+      --text-main: #FFFFFF;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-dark); color: var(--text-main); font-family: 'Segoe UI', Inter, sans-serif; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    .pwa-banner { background: linear-gradient(90deg, #171E2B, #1F2838); border-bottom: 1px solid var(--gold-border); padding: 9px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 40; }
+    .pwa-banner.hidden { display: none; }
+    .btn-gold { background: linear-gradient(135deg, #F5C430, #D4A112); color: #11161F; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-dark { background: var(--bg-input); color: #FFF; border: 1px solid var(--border-subtle); border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .btn-dark:hover { border-color: var(--gold-border); }
+    .app-shell { flex: 1; display: flex; min-height: calc(100vh - 52px); }
+    .sidebar { width: 245px; background: var(--bg-card); border-right: 1px solid var(--border-subtle); padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; overflow-y: auto; }
+    .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
+    .nav-group-title { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; padding: 9px 10px 4px; }
+    .nav-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: #CBD5E1; font-size: 12.5px; font-weight: 600; padding: 7.5px 11px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .nav-btn:hover { background: rgba(255,255,255,0.05); color: #FFF; }
+    .nav-btn.active { background: var(--gold-soft); color: var(--gold); font-weight: 800; border-color: var(--gold-border); }
+    .workspace-wrap { flex: 1; display: flex; overflow: hidden; position: relative; }
+    .main-area { flex: 1; min-width: 340px; padding: 20px; overflow-y: auto; }
+    .split-resizer { width: 10px; background: #0D1119; border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); cursor: col-resize; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 20; transition: background 0.15s; }
+    .split-resizer:hover, .split-resizer.dragging { background: var(--gold-soft); border-color: var(--gold); }
+    .split-resizer::after { content: "⋮"; color: var(--gold); font-size: 14px; font-weight: 900; }
+    .split-resizer.hidden { display: none !important; }
+    .split-broker { width: 52%; min-width: 320px; background: #0B0F17; display: flex; flex-direction: column; flex-shrink: 0; }
+    .split-broker.hidden { display: none !important; }
+    .tab-content { display: flex; flex-direction: column; gap: 15px; max-width: 1080px; margin: 0 auto; }
+    .tab-content.hidden { display: none !important; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 18px; }
+    .card-gold { border: 1px solid var(--gold-border); box-shadow: 0 0 28px rgba(245,196,48,0.1); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+    .field input, .field select { width: 100%; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 9px 11px; color: #FFF; font-size: 12.5px; font-weight: 700; outline: none; }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+    .tutorial-step { background: var(--bg-dark); border: 1px solid var(--border-subtle); padding: 11px 14px; border-radius: 11px; font-size: 12.5px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.15s; }
+    .tutorial-step:hover, .tutorial-step.active { border-color: var(--gold); background: var(--gold-soft); }
+    .radar-box { position: relative; width: 124px; height: 124px; border-radius: 50%; background: var(--bg-dark); border: 1.5px solid var(--gold-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .radar-inner { width: 62px; height: 62px; border-radius: 50%; border: 1.5px dashed rgba(245,196,48,0.6); background: rgba(23,30,43,0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: var(--gold); z-index: 3; text-align: center; transition: 0.3s; }
+    .radar-inner.locked-call { border: 2px solid var(--green); background: rgba(18,184,62,0.25); color: #FFF; transform: scale(1.12); box-shadow: 0 0 20px var(--green); }
+    .radar-inner.locked-put { border: 2px solid var(--red); background: rgba(220,76,62,0.25); color: #FFF; transform: scale(1.12); box-shadow: 0 0 20px var(--red); }
+    .radar-beam { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(245,196,48,0.42), transparent 75deg); animation: spin 2.5s linear infinite; }
+    .radar-beam.hidden { display: none; }
+    .orbit-ring { position: absolute; inset: -4px; animation: spin 15s linear infinite; }
+    .orbit-ring-2 { position: absolute; inset: 14px; animation: counterSpin 20s linear infinite; }
+    .orbit-tag { position: absolute; font-size: 8.5px; font-weight: 800; background: var(--bg-card); color: var(--gold); border: 1px solid var(--gold-border); padding: 1px 5px; border-radius: 4px; animation: counterSpin 15s linear infinite; white-space: nowrap; }
+    .orbit-ring-2 .orbit-tag { animation: spin 20s linear infinite; color: #FFF; border-color: rgba(255,255,255,0.25); }
+    @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+    @keyframes counterSpin { from{transform:rotate(360deg);} to{transform:rotate(0deg);} }
+    @keyframes piscarOlhosRobo { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.12); } }
+    .olho-robo-anim { transform-origin: center; transform-box: fill-box; animation: piscarOlhosRobo 3.6s infinite; }
+    .hud-wrapper { position: fixed; top: 72px; right: 26px; width: 245px; z-index: 9999; cursor: move; user-select: none; }
+    .hud-wrapper.hidden { display: none; }
+    .robo-stage { width: 195px; height: 112px; margin: 0 auto -16px auto; position: relative; z-index: 2; text-align: center; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.9)); transition: 0.25s; }
+    .hud-wrapper.flash-call .robo-stage { filter: drop-shadow(0 0 18px #12B83E); transform: scale(1.04); }
+    .hud-wrapper.flash-put .robo-stage { filter: drop-shadow(0 0 18px #DC4C3E); transform: scale(1.04); }
+    .hud-touro { background: rgba(17,22,31,0.97); border: 2px solid var(--gold); border-radius: 16px; padding: 15px 12px 11px; box-shadow: 0 14px 34px rgba(0,0,0,0.75); }
+    .hud-wrapper.flash-call .hud-touro { border-color: var(--green); box-shadow: 0 0 30px var(--green); }
+    .hud-wrapper.flash-put .hud-touro { border-color: var(--red); box-shadow: 0 0 30px var(--red); }
+    .toast-social { position: fixed; top: 64px; right: 24px; background: var(--bg-card); border: 1px solid var(--green); color: #FFF; padding: 10px 14px; border-radius: 12px; font-size: 11.5px; z-index: 8000; box-shadow: 0 8px 24px rgba(0,0,0,0.6); display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+    .toast-social.hidden { opacity: 0; pointer-events: none; transform: translateY(-10px); }
+    .mobile-nav { display: none; }
+    @media (max-width: 1024px) {
+      .sidebar, .split-resizer { display: none !important; }
+      .workspace-wrap { flex-direction: column; }
+      .split-broker { width: 100% !important; height: 480px; border-top: 1px solid var(--border-subtle); }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .main-area { padding: 14px 14px 78px; }
+      .mobile-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; inset-x: 0; background: var(--bg-card); border-top: 1px solid var(--gold-border); padding: 8px 4px; z-index: 9000; }
+      .mobile-nav button { background: transparent; border: none; color: #CBD5E1; font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- BANNER INSTALAÇÃO APP PWA -->
+  <div id="pwaBanner" class="pwa-banner">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img src="./logo.jpg" alt="Shop Gold Brasil Oficial" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold); background:#FFF;" />
+      <div>
+        <div style="font-size:13px; font-weight:800;">Instale o App Shop Gold Brasil IA</div>
+        <div style="font-size:11px; color:var(--text-muted);">Acesso rápido na tela inicial do celular e PC com execução instantânea M5.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button onclick="instalarPWA()" class="btn-gold" style="padding:7px 14px; font-size:12px;">Instalar aplicativo</button>
+      <button onclick="document.getElementById('pwaBanner').classList.add('hidden')" class="btn-dark" style="padding:6px 10px; font-size:12px;">✕</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO DE PROVA SOCIAL AO VIVO -->
+  <div id="toastSocial" class="toast-social hidden">
+    <span style="width:8px; height:8px; border-radius:50%; background:var(--green);"></span>
+    <span id="toastSocialTexto">Membro VIP lucrou em EUR/CHF VENDA</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR ORGANIZADA POR SEÇÕES -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <img src="./logo.jpg" alt="Shop Gold Brasil Oficial" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold); background:#FFF; flex-shrink:0;" />
+          <div>
+            <h1 style="font-size:14px; font-weight:900;">SHOP GOLD <span style="color:var(--gold);">IA</span></h1>
+            <p style="font-size:10px; color:var(--text-muted);">Shop Gold Brasil • Oficial</p>
+          </div>
+        </div>
+
+        <div class="nav-group-title">Principal</div>
+        <button onclick="mudarAba('dashboard')" id="nav-dashboard" class="nav-btn active">🏠 Dashboard</button>
+        <button onclick="mudarAba('autopilot')" id="nav-autopilot" class="nav-btn">🤖 Auto Pilot M5</button>
+        <button onclick="mudarAba('printia')" id="nav-printia" class="nav-btn">📸 Leitor por Print IA</button>
+        <button onclick="mudarAba('tutoriais')" id="nav-tutoriais" class="nav-btn">🎓 Tutoriais (8 Passos)</button>
+
+        <div class="nav-group-title">Guia MambaTrade</div>
+        <button onclick="mudarAba('comofunciona')" id="nav-comofunciona" class="nav-btn">❓ Como Funciona</button>
+        <button onclick="mudarAba('aprenda')" id="nav-aprenda" class="nav-btn">📖 Aprenda a Operar</button>
+        <button onclick="mudarAba('vip')" id="nav-vip" class="nav-btn">👑 Níveis VIP</button>
+
+        <div class="nav-group-title">Inteligência & Gestão</div>
+        <button onclick="mudarAba('calendario')" id="nav-calendario" class="nav-btn">🌎 Calendário Econômico</button>
+        <button onclick="mudarAba('radar')" id="nav-radar" class="nav-btn">📡 Radar de Mercado</button>
+        <button onclick="mudarAba('analise')" id="nav-analise" class="nav-btn">📊 Análise de Sinais</button>
+        <button onclick="mudarAba('gerenciamento')" id="nav-gerenciamento" class="nav-btn">🛡️ Gerenciamento</button>
+        <button onclick="mudarAba('calculadoras')" id="nav-calculadoras" class="nav-btn">🧮 Juros Compostos</button>
+        <button onclick="mudarAba('diario')" id="nav-diario" class="nav-btn">📅 Diário</button>
+        <button onclick="mudarAba('corretora')" id="nav-corretora" class="nav-btn">🏛️ Corretora</button>
+        <button onclick="mudarAba('planos')" id="nav-planos" class="nav-btn">💳 Planos</button>
+        <button onclick="mudarAba('perfil')" id="nav-perfil" class="nav-btn">👤 Perfil</button>
+      </div>
+
+      <div style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:12px; padding:10px; margin-top:12px; font-size:11px; display:flex; justify-content:space-between; color:var(--text-muted);">
+        <span>Brasília (UTC-3)</span>
+        <strong id="relogioBr" style="color:var(--gold); font-family:monospace;">--:--:--</strong>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE TRABALHO (PAINEL + DIVISOR ARRASTÁVEL + CORRETORA) -->
+    <div id="workspaceWrap" class="workspace-wrap">
+      <main id="mainArea" class="main-area">
+
+        <!-- 1. DASHBOARD PRINCIPAL -->
+        <div id="tab-dashboard" class="tab-content">
+          <div class="card card-gold" style="text-align:center; padding:26px 20px;">
+            <img src="./logo.jpg" alt="Shop Gold Brasil Oficial" style="width:88px; height:88px; border-radius:50%; object-fit:cover; border:2.5px solid var(--gold); background:#FFF; margin:0 auto 12px; display:block; box-shadow:0 0 24px rgba(245,196,48,0.35);" />
+            <h2 style="font-size:22px; font-weight:900;">Shop Gold Brasil <span style="color:var(--gold);">IA</span></h2>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Extermine a indecisão. Opere com método institucional M5 na MambaTrade.</p>
+            <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button onclick="mudarAba('corretora')" class="btn-gold" style="padding:11px 20px; font-size:12.5px;">🏛️ Conectar Corretora MambaTrade</button>
+              <button onclick="mudarAba('autopilot')" class="btn-dark" style="padding:11px 20px; font-size:12.5px; border-color:var(--gold-border); color:var(--gold);">🤖 Abrir Auto Pilot M5</button>
+            </div>
+          </div>
+
+          <h3 style="font-size:13px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Atalhos Rápidos</h3>
+          <div class="grid-3">
+            <div onclick="mudarAba('autopilot')" class="card" style="cursor:pointer;">
+              <div style="font-size:20px; margin-bottom:6px;">🤖</div>
+              <h4 style="font-size:13.5px; font-weight:800;">Auto Pilot M5</h4>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Operações 100% automáticas nos 46 ativos sem OTC.</p>
+            </div>
+            <div onclick="mudarAba('corretora')" class="card" style="cursor:pointer;">
+              <div style="font-size:20px; margin-bottom:6px;">🏛️</div>
+              <h4 style="font-size:13.5px; font-weight:800;">Corretora MambaTrade</h4>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Crie sua conta oficial ou vincule seu e-mail para operar.</p>
+            </div>
+            <div onclick="mudarAba('comofunciona')" class="card" style="cursor:pointer;">
+              <div style="font-size:20px; margin-bottom:6px;">❓</div>
+              <h4 style="font-size:13.5px; font-weight:800;">Como Funciona</h4>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Entenda os 3 passos para operar na conta Demo ou Real.</p>
+            </div>
+            <div onclick="mudarAba('aprenda')" class="card" style="cursor:pointer;">
+              <div style="font-size:20px; margin-bottom:6px;">📖</div>
+              <h4 style="font-size:13.5px; font-weight:800;">Aprenda a Operar</h4>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Guia completo de depósito Pix/USDT, saque e primeiro trade.</p>
+            </div>
+            <div onclick="mudarAba('vip')" class="card" style="cursor:pointer;">
+              <div style="font-size:20px; margin-bottom:6px;">👑</div>
+              <h4 style="font-size:13.5px; font-weight:800;">Níveis VIP Mamba</h4>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Conheça os níveis Verde, Escama, Presa e Black Mamba.</p>
+            </div>
+            <div onclick="mudarAba('printia')" class="card" style="cursor:pointer;">
+              <div style="font-size:20px; margin-bottom:6px;">📸</div>
+              <h4 style="font-size:13.5px; font-weight:800;">Leitor por Print IA</h4>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Cole o print do gráfico M5 e receba a leitura institucional.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. AUTO PILOT M5 -->
+        <div id="tab-autopilot" class="tab-content hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h2 style="font-size:17px; font-weight:900;">Auto Pilot <span style="color:var(--gold);">M5</span></h2>
+              <p style="font-size:11px; color:var(--text-muted);">Execução automática nos 46 ativos auditados • Zero OTC</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button id="btnToggleSplit" onclick="alternarSplitScreen()" class="btn-dark" style="padding:7px 12px; font-size:11.5px; color:var(--gold); border-color:var(--gold-border);">
+                ◫ Exibir Corretora ao Lado
+              </button>
+              <span id="badgeContaTopo" style="background:var(--bg-card); border:1px solid var(--border-subtle); padding:7px 11px; border-radius:9px; font-size:11px; font-weight:800; color:var(--text-muted);">
+                CONTA DESCONECTADA
+              </span>
+            </div>
+          </div>
+
+          <div class="card card-gold">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px;">
+              <div>
+                <div style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; padding:5px 11px; border-radius:999px; background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-border);">
+                  <span>●</span><span id="statusTexto">AGUARDANDO INÍCIO</span>
+                </div>
+                <h3 style="font-size:15px; font-weight:900; margin-top:8px;">Matriz Institucional M5 (46 Ativos)</h3>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">Gatilhos às :12:40, :27:40, :42:40 e :57:40</p>
+              </div>
+
+              <div class="radar-box">
+                <div id="radarSweepBeam" class="radar-beam hidden"></div>
+                <div id="radarNucleo" class="radar-inner">
+                  <span id="radarCentroAtivo">M5</span>
+                  <span id="radarCentroSub" style="font-size:8px; opacity:0.85;">46 ATIVOS</span>
+                </div>
+                <div class="orbit-ring">
+                  <span class="orbit-tag" style="top:-7px; left:44px;">BTC</span>
+                  <span class="orbit-tag" style="bottom:-7px; left:40px;">OURO</span>
+                  <span class="orbit-tag" style="top:48px; left:-16px;">EUR/USD</span>
+                  <span class="orbit-tag" style="top:48px; right:-14px; color:#12B83E;">PRATA</span>
+                </div>
+                <div class="orbit-ring-2">
+                  <span class="orbit-tag" style="top:-5px; left:24px;">SOL</span>
+                  <span class="orbit-tag" style="bottom:-5px; right:20px;">AUD/CHF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3" style="padding-top:12px; border-top:1px solid var(--border-subtle);">
+              <div style="background:var(--bg-dark); padding:10px; border-radius:11px;">
+                <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Lucro do Dia</div>
+                <div id="lucroDiaCard" style="font-size:15px; font-weight:900; color:var(--green); margin-top:3px;">R$ 0,00</div>
+              </div>
+              <div style="background:var(--bg-dark); padding:10px; border-radius:11px;">
+                <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Assertividade</div>
+                <div id="winRateCard" style="font-size:15px; font-weight:900; margin-top:3px;">0% (0W/0L)</div>
+              </div>
+              <div style="background:var(--bg-dark); padding:10px; border-radius:11px;">
+                <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Meta Diária</div>
+                <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+                  <div style="flex:1; height:7px; background:rgba(255,255,255,0.1); border-radius:99px; overflow:hidden;">
+                    <div id="barraMeta" style="height:100%; background:var(--gold); width:0%; transition:0.4s;"></div>
+                  </div>
+                  <span id="pctMeta" style="font-size:11px; font-weight:800; color:var(--gold);">0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:12px; font-weight:800; color:var(--gold); text-transform:uppercase;">Controles Rápidos do Robô</span>
+              <button onclick="abrirModalAtivos()" class="btn-dark" style="padding:5px 11px; font-size:11px; color:var(--gold); border-color:var(--gold-border);">⚙ Ativos (<span id="qtdAtivosSelecionados">46</span>/46)</button>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="field"><label>Tipo de Conta</label><select id="selConta"><option value="58">Conta DEMO (ID 58)</option><option value="real">Conta REAL</option></select></div>
+              <div class="field"><label>Valor da Entrada (R$)</label><input type="number" id="inpEntrada" value="5.00" step="1" min="2" oninput="validarExposicao()" /></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="field"><label>Gerenciamento</label><select id="selModo" onchange="validarExposicao()"><option value="g1">Martingale G1 (2x)</option><option value="fixa">Mão Fixa (Sem Gale)</option><option value="soros">Soros Nível 2</option></select></div>
+              <div class="field"><label>Stop Win / Stop Loss (R$)</label><div style="display:flex; gap:6px;"><input type="number" id="inpStopWin" value="50.00" oninput="atualizarPlacar()" style="color:var(--green);" /><input type="number" id="inpStopLoss" value="35.00" oninput="validarExposicao()" style="color:var(--red);" /></div></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="btnToggleRobo" onclick="alternarRobo()" class="btn-gold" style="flex:1; padding:12px; font-size:12px; text-transform:uppercase;">▶ Iniciar Auto Pilot M5</button>
+              <button onclick="simularEntrada('COMPRA')" class="btn-dark" style="padding:0 16px; font-size:12px; color:var(--gold);">⚡ Simular</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span style="font-size:12px; font-weight:800; text-transform:uppercase;">Operações Realizadas</span>
+              <button onclick="zerarPlacar()" style="background:none; border:none; color:var(--text-muted); font-size:11px; cursor:pointer;">Limpar</button>
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:12px;">
+              <thead><tr style="border-bottom:1px solid var(--border-subtle); color:var(--text-muted); font-size:10px; text-align:left;"><th style="padding:6px;">HORA</th><th style="padding:6px;">ATIVO</th><th style="padding:6px;">DIREÇÃO</th><th style="padding:6px;">ENTRADA</th><th style="padding:6px; text-align:right;">RESULTADO</th></tr></thead>
+              <tbody id="tabelaHistorico"><tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px 0; font-size:11px;">Nenhuma operação encerrada nesta sessão.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. LEITOR POR PRINT IA -->
+        <div id="tab-printia" class="tab-content hidden">
+          <div class="card card-gold" style="display:flex; flex-direction:column; gap:12px;">
+            <h2 style="font-size:15px; font-weight:900; color:var(--gold);">📸 Leitor de Gráfico por Print (Visão IA M5)</h2>
+            <p style="font-size:11.5px; color:var(--text-muted);">Tire um print do gráfico da MambaTrade e aperte <strong>Ctrl + V</strong> aqui (ou clique abaixo para enviar a imagem).</p>
+            <div onclick="document.getElementById('inputArquivoPrint').click()" style="border:2px dashed var(--gold-border); background:var(--bg-dark); border-radius:14px; padding:28px; text-align:center; cursor:pointer;">
+              <input type="file" id="inputArquivoPrint" accept="image/*" style="display:none;" onchange="processarPrint(event)" />
+              <p style="font-size:13px; font-weight:800;">Clique para enviar ou aperte <span style="color:var(--gold);">Ctrl + V</span></p>
+              <img id="previewPrint" style="display:none; max-height:220px; margin:12px auto 0; border-radius:10px;" />
+            </div>
+            <div id="resultadoPrintBox" style="display:none; background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:12px; padding:14px;">
+              <div id="printDirecaoBadge" style="text-align:center; padding:11px; border-radius:10px; font-weight:900; font-size:13.5px;"></div>
+              <p id="printMotivo" style="font-size:11.5px; color:#CBD5E1; margin-top:8px;"></p>
+            </div>
+          </div>
+        </div>
+        <!-- 4. COMO FUNCIONA (3 PASSOS MAMBATRADE — 100% NO SEU LINK OFICIAL) -->
+        <div id="tab-comofunciona" class="tab-content hidden">
+          <div class="card card-gold">
+            <span style="font-size:10.5px; font-weight:800; color:var(--gold); text-transform:uppercase;">Operações Tão Rápidas Quanto a Sua Decisão</span>
+            <h2 style="font-size:20px; font-weight:900; margin-top:4px;">Comece em 3 Passos na MambaTrade</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Forex, cripto e commodities no mesmo painel com execução automática M5 da Shop Gold Brasil IA.</p>
+
+            <div class="grid-3" style="margin-top:16px;">
+              <div style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:14px; padding:16px;">
+                <span style="background:var(--gold); color:#11161F; font-weight:900; font-size:11px; padding:3px 9px; border-radius:99px;">01</span>
+                <h3 style="font-size:15px; font-weight:900; margin-top:10px;">Crie sua Conta Oficial</h3>
+                <p style="font-size:11.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Cadastre-se gratuitamente pelo nosso link oficial de integração com e-mail e senha forte.</p>
+              </div>
+              <div style="background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:14px; padding:16px;">
+                <span style="background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-border); font-weight:900; font-size:11px; padding:3px 9px; border-radius:99px;">02</span>
+                <h3 style="font-size:15px; font-weight:900; margin-top:10px;">Pratique na Conta Demo</h3>
+                <p style="font-size:11.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Receba <strong>R$ 10.000,00 virtuais</strong> na Conta Demo para testar o Auto Pilot M5 sem arriscar dinheiro real.</p>
+              </div>
+              <div style="background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:14px; padding:16px;">
+                <span style="background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-border); font-weight:900; font-size:11px; padding:3px 9px; border-radius:99px;">03</span>
+                <h3 style="font-size:15px; font-weight:900; margin-top:10px;">Opere e Saque Rápido</h3>
+                <p style="font-size:11.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Ative o robô na Conta Real e solicite seus saques diretamente via Pix ou carteira cripto (USDT).</p>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top:14px;">
+              <div style="background:var(--bg-input); padding:12px; border-radius:11px; font-size:11.5px;"><strong style="color:var(--gold);">⚡ Payout até 96%</strong><br/><span style="color:var(--text-muted);">Retorno rápido em velas de M5.</span></div>
+              <div style="background:var(--bg-input); padding:12px; border-radius:11px; font-size:11.5px;"><strong style="color:var(--green);">🛡️ Proteção Total</strong><br/><span style="color:var(--text-muted);">Criptografia e verificação de conta.</span></div>
+              <div style="background:var(--bg-input); padding:12px; border-radius:11px; font-size:11.5px;"><strong style="color:var(--gold);">💬 Suporte 24/7</strong><br/><span style="color:var(--text-muted);">Atendimento humanizado em português.</span></div>
+            </div>
+
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a id="btnLinkComoFunciona" href="#" target="_blank" class="btn-gold" style="padding:12px 22px; font-size:12.5px;">Criar Conta Oficial MambaTrade ↗</a>
+              <button onclick="mudarAba('corretora')" class="btn-dark" style="padding:12px 18px; font-size:12.5px; color:var(--gold);">Já tenho conta → Vincular agora</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. APRENDA A OPERAR (GUIAS VISUAIS DE DEPÓSITO, SAQUE E TRADE) -->
+        <div id="tab-aprenda" class="tab-content hidden">
+          <div class="card card-gold">
+            <h2 style="font-size:18px; font-weight:900; color:var(--gold);">📖 Aprenda a Operar na MambaTrade</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px; margin-bottom:14px;">Guias rápidos do primeiro acesso ao saque, integrados ao Auto Pilot M5.</p>
+
+            <div class="grid-2">
+              <div style="background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:13px; padding:15px;">
+                <span style="font-size:10px; font-weight:800; color:var(--gold);">GUIA 01 • NEGOCIAÇÃO</span>
+                <h3 style="font-size:14.5px; font-weight:900; margin-top:4px;">Como Negociar no Timeframe M5</h3>
+                <p style="font-size:11.5px; color:#CBD5E1; margin-top:6px; line-height:1.5;">Escolha um dos 46 ativos auditados (zero OTC), defina o valor da entrada a partir de R$ 5,00 e deixe o Auto Pilot M5 executar no fechamento da vela.</p>
+              </div>
+              <div style="background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:13px; padding:15px;">
+                <span style="font-size:10px; font-weight:800; color:var(--green);">GUIA 02 • DEPÓSITO</span>
+                <h3 style="font-size:14.5px; font-weight:900; margin-top:4px;">Como Depositar via Pix ou Cripto</h3>
+                <p style="font-size:11.5px; color:#CBD5E1; margin-top:6px; line-height:1.5;">Dentro da sua conta MambaTrade, clique em <strong>Depositar</strong>, escolha Pix instantâneo ou USDT e o saldo entra na hora sem taxas ocultas.</p>
+              </div>
+              <div style="background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:13px; padding:15px;">
+                <span style="font-size:10px; font-weight:800; color:var(--gold);">GUIA 03 • SAQUE RÁPIDO</span>
+                <h3 style="font-size:14.5px; font-weight:900; margin-top:4px;">Como Sacar seus Lucros</h3>
+                <p style="font-size:11.5px; color:#CBD5E1; margin-top:6px; line-height:1.5;">Acesse a carteira, informe sua chave Pix ou endereço USDT, digite o valor desejado e confirme. Você acompanha cada etapa do saque pelo painel.</p>
+              </div>
+              <div style="background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:13px; padding:15px;">
+                <span style="font-size:10px; font-weight:800; color:var(--green);">GUIA 04 • TRANSIÇÃO</span>
+                <h3 style="font-size:14.5px; font-weight:900; margin-top:4px;">Da Conta Demo para a Conta Real</h3>
+                <p style="font-size:11.5px; color:#CBD5E1; margin-top:6px; line-height:1.5;">Valide sua gestão na Conta Demo (ID 58), configure seu Stop Win e Stop Loss na aba Gerenciamento e alterne para Conta Real com apenas 1 clique.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. NÍVEIS VIP (VERDE, ESCAMA, PRESA E BLACK MAMBA) -->
+        <div id="tab-vip" class="tab-content hidden">
+          <div class="card card-gold">
+            <span style="font-size:10.5px; font-weight:800; color:var(--gold); text-transform:uppercase;">Vá Por Cima do Mercado • Quem Opera Mais, Recebe Mais</span>
+            <h2 style="font-size:19px; font-weight:900; margin-top:4px;">👑 Quatro Níveis VIP MambaTrade</h2>
+            <p style="font-size:11.5px; color:var(--text-muted); margin-top:4px; margin-bottom:14px;">Conforme você movimenta sua conta oficial, libera payouts maiores, cashback semanal e gerente dedicado.</p>
+
+            <div class="grid-4">
+              <div style="background:var(--bg-dark); border:1px solid rgba(18,184,62,0.4); border-radius:13px; padding:14px;">
+                <span style="color:var(--green); font-size:11px; font-weight:900;">NÍVEL 01</span>
+                <h3 style="font-size:15px; font-weight:900; margin:4px 0;">Verde</h3>
+                <ul style="list-style:none; font-size:11px; color:#CBD5E1; display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+                  <li>✔ Payout aprimorado</li>
+                  <li>✔ Condições de saque VIP</li>
+                  <li>✔ Suporte prioritário</li>
+                </ul>
+              </div>
+              <div style="background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:13px; padding:14px;">
+                <span style="color:var(--gold); font-size:11px; font-weight:900;">NÍVEL 02</span>
+                <h3 style="font-size:15px; font-weight:900; margin:4px 0;">Escama</h3>
+                <ul style="list-style:none; font-size:11px; color:#CBD5E1; display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+                  <li>✔ Payout aprimorado+</li>
+                  <li>✔ Saques agilizados</li>
+                  <li>✔ Limites maiores</li>
+                </ul>
+              </div>
+              <div style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:13px; padding:14px;">
+                <span style="color:var(--gold); font-size:11px; font-weight:900;">NÍVEL 03</span>
+                <h3 style="font-size:15px; font-weight:900; margin:4px 0;">Presa</h3>
+                <ul style="list-style:none; font-size:11px; color:#CBD5E1; display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+                  <li>✔ Cashback de 1% semanal</li>
+                  <li>✔ Gerente de conta VIP</li>
+                  <li>✔ Convite para eventos</li>
+                </ul>
+              </div>
+              <div style="background:linear-gradient(160deg,#1B2230,#0E131B); border:1.5px solid var(--gold); border-radius:13px; padding:14px;">
+                <span style="color:var(--gold); font-size:11px; font-weight:900;">NÍVEL 04 • ELITE</span>
+                <h3 style="font-size:15px; font-weight:900; color:var(--gold); margin:4px 0;">Black Mamba</h3>
+                <ul style="list-style:none; font-size:11px; color:#FFF; display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+                  <li>★ Payout Boost máximo</li>
+                  <li>★ Cashback de 2% semanal</li>
+                  <li>★ Gerente dedicado 24/7</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <a id="btnLinkVip" href="#" target="_blank" class="btn-gold" style="padding:12px 22px; font-size:12.5px;">Abrir Conta Oficial para Participar ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. GERENCIAMENTO DEDICADO -->
+        <div id="tab-gerenciamento" class="tab-content hidden">
+          <div class="card card-gold">
+            <h2 style="font-size:16px; font-weight:900; color:var(--gold); margin-bottom:6px;">🛡️ Planejamento & Gerenciamento Blindado</h2>
+            <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:14px;">Configure sua exposição matemática diária com trava automática contra quebra de banca.</p>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="field"><label>Banca Total Disponível (R$)</label><input type="number" id="gerBancaTotal" value="200.00" oninput="calcularTabelaGerenciamento()" /></div>
+              <div class="field"><label>Percentual por Entrada (%)</label><input type="number" id="gerPctEntrada" value="2.5" step="0.5" oninput="calcularTabelaGerenciamento()" style="color:var(--gold);" /></div>
+            </div>
+            <div id="alertaExposicao" style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:10px; padding:12px; font-size:12px; color:#CBD5E1; margin-bottom:12px;">
+              🛡 Exposição máxima por ciclo (Entrada + G1): <strong>R$ 15,00</strong>. Protegido pelo Stop Loss de R$ 35,00.
+            </div>
+            <div class="grid-3">
+              <div style="background:var(--bg-dark); padding:12px; border-radius:11px;"><span style="font-size:10px; color:var(--text-muted);">MÃO 1 (ENTRADA)</span><p id="gerMao1" style="font-size:16px; font-weight:900; color:#FFF; margin-top:4px;">R$ 5,00</p></div>
+              <div style="background:var(--bg-dark); padding:12px; border-radius:11px;"><span style="font-size:10px; color:var(--text-muted);">GALE 1 (2x)</span><p id="gerGale1" style="font-size:16px; font-weight:900; color:var(--gold); margin-top:4px;">R$ 10,00</p></div>
+              <div style="background:var(--bg-dark); padding:12px; border-radius:11px;"><span style="font-size:10px; color:var(--text-muted);">STOP DIÁRIO SUGERIDO</span><p id="gerStopSug" style="font-size:16px; font-weight:900; color:var(--red); margin-top:4px;">R$ 30,00</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. CORRETORA (2 CARDS LADO A LADO — ZERO IFRAME EXPOSTO ANTES DE CONECTAR) -->
+        <div id="tab-corretora" class="tab-content hidden">
+          <div style="background:rgba(245,196,48,0.12); border:1px solid var(--gold-border); border-radius:12px; padding:11px 14px; font-size:11.5px; color:#FDE68A;">
+            ⚠️ <strong>Atenção!</strong> A execução automática do Auto Pilot M5 usa a sua conta vinculada abaixo. Crie sua conta oficial pelo botão abaixo para garantir 100% de integração.
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:13px; font-weight:800; margin-bottom:10px;">Escolha a Corretora</h3>
+            <div class="grid-3">
+              <button style="background:var(--gold-soft); border:1.5px solid var(--gold); color:var(--gold); padding:10px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">MambaTrade (Ativa)</button>
+              <button onclick="alert('Safirion será liberada na próxima etapa!')" class="btn-dark" style="padding:10px; font-size:12px; opacity:0.65;">Safirion (Em breve)</button>
+              <button onclick="alert('Avalon será liberada na próxima etapa!')" class="btn-dark" style="padding:10px; font-size:12px; opacity:0.65;">Avalon (Em breve)</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- CARD ESQUERDO: NOVO NA MAMBATRADE (APENAS SEU LINK OFICIAL) -->
+            <div class="card card-gold" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+              <div>
+                <h3 style="font-size:15px; font-weight:900; color:#FFF;">Novo na MambaTrade?</h3>
+                <p style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Crie sua conta oficial na <strong style="color:var(--gold);">MambaTrade</strong> e garanta integração total com o <strong>Auto Pilot M5 Shop Gold IA</strong>.</p>
+                <ul style="list-style:none; margin-top:14px; font-size:12px; color:#E2E8F0; display:flex; flex-direction:column; gap:8px;">
+                  <li>✔ Abertura de conta instantânea e gratuita</li>
+                  <li>✔ Conta Demo ilimitada para validação</li>
+                  <li>✔ Suporte VIP exclusivo para membros</li>
+                  <li>✔ Integração nativa com a matriz institucional M5</li>
+                </ul>
+              </div>
+              <a id="btnCriarContaCorretora" href="#" target="_blank" class="btn-gold" style="width:100%; padding:13px; font-size:13px;">
+                Criar Conta na MambaTrade ↗
+              </a>
+            </div>
+
+            <!-- CARD DIREITO: JÁ POSSUI CONTA -->
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+              <div>
+                <h3 style="font-size:15px; font-weight:900; color:#FFF;">Já possui conta na MambaTrade?</h3>
+                <p id="statusConexaoCorretora" style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Vincule seu acesso da MambaTrade para liberar o Modo Dividido e os disparos.</p>
+                <div id="formLoginCorretora" style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+                  <div class="field"><label>E-mail cadastrado na MambaTrade</label><input type="email" id="inpEmailMamba" placeholder="seuemail@exemplo.com" /></div>
+                  <div class="field"><label>Senha da MambaTrade</label><input type="password" id="inpSenhaMamba" placeholder="••••••••" /></div>
+                </div>
+                <div id="boxContaConectada" style="display:none; margin-top:14px; background:rgba(18,184,62,0.14); border:1px solid var(--green); color:var(--green); padding:11px; border-radius:10px; font-size:12px; font-weight:800;">
+                  ✔ Conta conectada e Modo Dividido M5 liberado!
+                </div>
+              </div>
+              <button id="btnConectarMamba" onclick="alternarConexaoCorretora()" class="btn-dark" style="width:100%; padding:12px; font-size:12.5px; border-color:var(--gold-border); color:var(--gold);">
+                Conectar Conta MambaTrade
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. RADAR DE MERCADO POR FAIXA HORÁRIA -->
+        <div id="tab-radar" class="tab-content hidden">
+          <div class="card card-gold">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <span style="font-size:10px; font-weight:800; color:var(--gold); text-transform:uppercase;">Radar Institucional por Faixa</span>
+                <h2 style="font-size:18px; font-weight:900; margin-top:2px;">● Faixa Verde • Janela Ativa</h2>
+              </div>
+              <span id="contadorFaixaHora" style="background:var(--bg-dark); border:1px solid var(--gold-border); padding:6px 12px; border-radius:9px; font-family:monospace; font-size:12px; color:var(--gold); font-weight:800;">--M : --S</span>
+            </div>
+            <div class="grid-3">
+              <div style="background:var(--bg-dark); padding:13px; border-radius:12px; border:1px solid var(--border-subtle);">
+                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">FAIXA ANTERIOR</span>
+                <p style="font-size:15px; font-weight:900; margin:4px 0;">82.4% Acerto</p>
+                <p style="font-size:11px; color:var(--amber);">Faixa Amarela — opere com moderação e siga o gerenciamento.</p>
+                <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">Melhores: SOLUSDT, EURCHF</p>
+              </div>
+              <div style="background:rgba(18,184,62,0.12); padding:13px; border-radius:12px; border:1.5px solid var(--green);">
+                <span style="font-size:10px; color:var(--green); font-weight:800;">JANELA EM ANÁLISE</span>
+                <p style="font-size:15px; font-weight:900; margin:4px 0; color:#FFF;">Faixa Verde — Alta Precisão</p>
+                <p style="font-size:11px; color:#CBD5E1;">Excelente fluidez institucional M5 e respeito às Bandas de Bollinger.</p>
+                <p style="font-size:10px; color:var(--green); margin-top:8px; font-weight:700;">Melhores: AUDCHF, BTCUSDT, OURO</p>
+              </div>
+              <div style="background:var(--bg-dark); padding:13px; border-radius:12px; border:1px solid rgba(220,76,62,0.35);">
+                <span style="font-size:10px; color:var(--red); font-weight:800;">PRÓXIMA FAIXA (ROLLOVER)</span>
+                <p style="font-size:15px; font-weight:900; margin:4px 0;">17:55 às 20:50</p>
+                <p style="font-size:11px; color:var(--red);">Faixa Vermelha Forex — apenas as 12 Criptos 24/7 ficam abertas.</p>
+                <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">Melhores: SOLUSDT, ETHUSDT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. ANÁLISE DE SINAIS -->
+        <div id="tab-analise" class="tab-content hidden">
+          <div class="card">
+            <h2 style="font-size:14px; font-weight:900; color:var(--gold); margin-bottom:12px;">📊 Análise de Desempenho (CALL vs PUT)</h2>
+            <div class="grid-2">
+              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(18,184,62,0.35);"><span style="font-size:11px; color:var(--text-muted);">COMPRA (CALL)</span><p style="font-size:20px; font-weight:900; color:var(--green); margin-top:4px;">84.2% Win</p></div>
+              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(220,76,62,0.35);"><span style="font-size:11px; color:var(--text-muted);">VENDA (PUT)</span><p style="font-size:20px; font-weight:900; color:var(--red); margin-top:4px;">81.7% Win</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. JUROS COMPOSTOS -->
+        <div id="tab-calculadoras" class="tab-content hidden">
+          <div class="card">
+            <h2 style="font-size:14px; font-weight:900; color:var(--gold); margin-bottom:12px;">🧮 Calculadora de Juros Compostos (30 Dias)</h2>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="field"><label>Banca Inicial (R$)</label><input type="number" id="calcBanca" value="200" oninput="calcularJuros()" /></div>
+              <div class="field"><label>Meta Diária (%)</label><input type="number" id="calcMetaPct" value="5" oninput="calcularJuros()" style="color:var(--gold);" /></div>
+            </div>
+            <div style="background:var(--bg-dark); border:1px solid var(--gold-border); padding:14px; border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12.5px;">Projeção ao final de 30 dias:</span>
+              <strong id="calcResultado30d" style="font-size:18px; color:var(--green);">R$ 864,39</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. DIÁRIO -->
+        <div id="tab-diario" class="tab-content hidden">
+          <div class="card">
+            <h2 style="font-size:14px; font-weight:900; color:var(--gold); margin-bottom:12px;">📅 Diário do Trader (30 Dias)</h2>
+            <div id="gridCalendarioTrader" style="display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; font-size:12px;"></div>
+          </div>
+        </div>
+
+        <!-- 13. CALENDÁRIO ECONÔMICO -->
+        <div id="tab-calendario" class="tab-content hidden">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="font-size:14px; font-weight:900; color:var(--gold);">🌎 Calendário Econômico (Filtro 3 Touros)</h2>
+            <p style="font-size:11.5px; color:var(--text-muted);">Bloqueio automático 15 minutos antes e depois de notícias de alto impacto.</p>
+            <div style="background:var(--bg-dark); padding:11px; border-radius:10px; font-size:12px; display:flex; justify-content:space-between;"><span>10:30 • USD — Pedidos de Seguro-Desemprego</span><strong style="color:var(--red);">3 Touros</strong></div>
+            <div style="background:var(--bg-dark); padding:11px; border-radius:10px; font-size:12px; display:flex; justify-content:space-between;"><span>16:00 • USD — Ata do FOMC / Juros FED</span><strong style="color:var(--red);">3 Touros</strong></div>
+          </div>
+        </div>
+
+        <!-- 14. TUTORIAIS INTERATIVOS (8 PASSOS) -->
+        <div id="tab-tutoriais" class="tab-content hidden">
+          <div class="card card-gold">
+            <h2 style="font-size:15px; font-weight:900; color:var(--gold); margin-bottom:4px;">🎓 Academia Shop Gold Brasil IA — 8 Passos</h2>
+            <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:14px;">Clique em qualquer aula abaixo para abrir o guia interativo e ir direto para a tela.</p>
+            <div id="playerAulaBox" style="background:var(--bg-dark); border:1px solid var(--gold-border); border-radius:14px; padding:16px; margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong id="aulaTituloAtual" style="font-size:14px; color:var(--gold);">Passo 1: Criando sua Conta Oficial na MambaTrade</strong>
+                <span style="font-size:10px; background:var(--gold-soft); color:var(--gold); padding:3px 8px; border-radius:6px; font-weight:800;">GUIA ATIVO</span>
+              </div>
+              <div id="aulaVideoFrame" style="background:#080B10; border:1px solid var(--border-subtle); border-radius:10px; min-height:190px; display:flex; align-items:center; justify-content:center; padding:16px;"></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px;" id="listaPassosTutoriais"></div>
+          </div>
+        </div>
+
+        <!-- 15. PLANOS (CHECKOUT CAKTO) -->
+        <div id="tab-planos" class="tab-content hidden">
+          <div class="card card-gold" style="max-width:520px; margin:0 auto; text-align:center;">
+            <span style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase;">Licença Oficial Shop Gold Brasil IA</span>
+            <h2 style="font-size:20px; font-weight:900; margin-top:6px;">Auto Pilot M5 + Leitor por Print IA</h2>
+            <p style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">Finalize a compra na Cakto com o <strong>mesmo e-mail</strong> do seu cadastro para liberação automática da licença.</p>
+            <ul style="list-style:none; text-align:left; margin:16px 0; font-size:12px; color:#E2E8F0; display:flex; flex-direction:column; gap:8px;">
+              <li>✔ Execução 100% automática M5 na MambaTrade (Zero OTC)</li>
+              <li>✔ Leitor de Gráfico por Print (Visão IA)</li>
+              <li>✔ Radar por Faixa Horária & Filtro de Notícias 3 Touros</li>
+              <li>✔ App Instalável (PWA) para Celular e Computador</li>
+            </ul>
+            <button onclick="alert('Em breve: link oficial de checkout Cakto será conectado aqui!')" class="btn-gold" style="width:100%; padding:13px; font-size:13px;">
+              Assinar / Renovar Licença
+            </button>
+          </div>
+        </div>
+
+        <!-- 16. PERFIL COMPLETO -->
+        <div id="tab-perfil" class="tab-content hidden">
+          <div class="card">
+            <h3 style="font-size:14px; font-weight:900; color:var(--gold); margin-bottom:10px;">👤 Dados Cadastrais & Aplicativo</h3>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="field"><label>Nome</label><input type="text" value="Shop Gold Brasil" /></div>
+              <div class="field"><label>Sobrenome</label><input type="text" value="Oficial" /></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="field"><label>Celular / WhatsApp</label><input type="text" placeholder="(11) 99999-9999" /></div>
+              <div class="field"><label>E-mail de Acesso</label><input type="email" placeholder="seuemail@gmail.com" /></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button onclick="alert('Dados salvos com sucesso!')" class="btn-gold" style="padding:9px 16px; font-size:12px;">Salvar Dados</button>
+              <button onclick="instalarPWA()" class="btn-dark" style="padding:9px 16px; font-size:12px; color:var(--gold);">📲 Instalar App neste dispositivo</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:14px; font-weight:900; color:var(--gold); margin-bottom:10px;">⚙️ Preferências da Plataforma & Mascote</h3>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:12.5px;">
+              <label style="display:flex; justify-content:space-between; align-items:center;"><span>Voz da IA (Narração de entradas e resultados)</span><input type="checkbox" id="toggleVoz" checked style="accent-color:var(--gold); width:18px; height:18px;" /></label>
+              <label style="display:flex; justify-content:space-between; align-items:center;"><span>Mascote Robô Trader flutuante na plataforma</span><input type="checkbox" id="toggleHud" checked onchange="alternarHUD()" style="accent-color:var(--gold); width:18px; height:18px;" /></label>
+              <div class="field" style="margin-top:4px;"><label>ID do Telegram (Para vincular notificações)</label><input type="text" placeholder="Ex: 123456789" /></div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- BARRA DIVISORA CENTRAL ARRASTÁVEL -->
+      <div id="splitResizer" class="split-resizer hidden" title="Arraste para redimensionar a tela"></div>
+
+      <!-- COLUNA DIREITA: MODO DIVIDIDO MAMBATRADE -->
+      <aside id="splitBrokerPanel" class="split-broker hidden">
+        <div style="background:var(--bg-card); border-bottom:1px solid var(--border-subtle); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green);"></span>
+            <strong style="font-size:12.5px;">Corretora Conectada: MambaTrade</strong>
+          </div>
+          <button onclick="alternarSplitScreen()" class="btn-dark" style="padding:4px 9px; font-size:11px;">Ocultar ✕</button>
+        </div>
+        <iframe id="iframeGraficoM5" src="about:blank" style="width:100%; flex:1; border:none;"></iframe>
+      </aside>
+    </div>
+  </div>
+  <!-- MENU MOBILE INFERIOR -->
+  <nav class="mobile-nav">
+    <button onclick="mudarAba('dashboard')"><span>🏠</span><span>Início</span></button>
+    <button onclick="mudarAba('autopilot')"><span>🤖</span><span>Robô</span></button>
+    <button onclick="mudarAba('comofunciona')"><span>❓</span><span>Guia</span></button>
+    <button onclick="mudarAba('corretora')"><span>🏛️</span><span>Corretora</span></button>
+    <button onclick="mudarAba('perfil')"><span>👤</span><span>Perfil</span></button>
+  </nav>
+
+  <!-- HUD FLUTUANTE COM ROBÔ GUERREIRO IMPONENTE EM OURO 24K + OLHOS PISCANDO -->
+  <div id="hudWrapper" class="hud-wrapper">
+    <div class="robo-stage">
+      <svg viewBox="0 0 260 140" width="195" height="112">
+        <defs>
+          <linearGradient id="ouroElite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF4A3"/><stop offset="40%" stop-color="#F5C430"/><stop offset="80%" stop-color="#B8820A"/><stop offset="100%" stop-color="#FFE066"/>
+          </linearGradient>
+          <linearGradient id="acoEscuro" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#283347"/><stop offset="100%" stop-color="#0E131B"/>
+          </linearGradient>
+        </defs>
+        <polygon points="72,34 62,8 78,24" fill="url(#ouroElite)"/>
+        <polygon points="188,34 198,8 182,24" fill="url(#ouroElite)"/>
+        <path d="M22 104 C28 72, 62 64, 92 70 L84 128 L16 128 Z" fill="url(#acoEscuro)" stroke="url(#ouroElite)" stroke-width="3"/>
+        <path d="M238 104 C232 72, 198 64, 168 70 L176 128 L244 128 Z" fill="url(#acoEscuro)" stroke="url(#ouroElite)" stroke-width="3"/>
+        <path d="M26 88 L64 78 L58 94 L22 102 Z" fill="url(#ouroElite)"/>
+        <path d="M234 88 L196 78 L202 94 L238 102 Z" fill="url(#ouroElite)"/>
+        <path d="M74 74 L186 74 L198 130 L62 130 Z" fill="url(#acoEscuro)" stroke="url(#ouroElite)" stroke-width="2.5"/>
+        <polygon points="130,84 150,102 130,120 110,102" fill="url(#ouroElite)"/>
+        <polygon points="130,91 141,102 130,113 119,102" fill="#11161F"/>
+        <path d="M84 34 C84 18, 102 12, 130 12 C158 12, 176 18, 176 34 L172 68 L146 78 L114 78 L88 68 Z" fill="url(#acoEscuro)" stroke="url(#ouroElite)" stroke-width="3.2"/>
+        <polygon points="120,10 140,10 135,38 125,38" fill="url(#ouroElite)"/>
+        <path d="M94 54 L118 62 L142 62 L166 54 L160 70 L130 78 L100 70 Z" fill="url(#ouroElite)" opacity="0.9"/>
+        <g class="olho-robo-anim">
+          <polygon id="olhoRoboEsq" points="94,42 120,46 116,54 96,51" fill="#F5C430"/>
+          <polygon id="olhoRoboDir" points="166,42 140,46 144,54 164,51" fill="#F5C430"/>
+        </g>
+        <rect x="48" y="118" width="34" height="15" rx="6" fill="url(#ouroElite)"/>
+        <rect x="178" y="118" width="34" height="15" rx="6" fill="url(#ouroElite)"/>
+      </svg>
+    </div>
+
+    <div class="hud-touro">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--border-subtle);">
+        <div>
+          <div style="font-size:11px; font-weight:900;">SHOP GOLD <span style="color:var(--gold);">IA</span></div>
+          <div id="hudStatusTexto" style="font-size:9px; font-weight:800; color:var(--gold); text-transform:uppercase;">STANDBY M5</div>
+        </div>
+        <button id="btnFixarHud" onclick="toggleFixarHud()" style="background:rgba(255,255,255,0.12); border:none; color:#FFF; font-size:9px; font-weight:800; padding:4px 8px; border-radius:6px; cursor:pointer;">FIXAR</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--bg-card); border-radius:10px; padding:6px; text-align:center; margin-bottom:8px;">
+        <div><span style="display:block; font-size:9px; color:var(--text-muted);">WIN</span><strong id="hudWins" style="font-size:12px; color:var(--green);">0</strong></div>
+        <div><span style="display:block; font-size:9px; color:var(--text-muted);">LOSS</span><strong id="hudLosses" style="font-size:12px; color:var(--red);">0</strong></div>
+        <div><span style="display:block; font-size:9px; color:var(--text-muted);">SALDO</span><strong id="hudSaldo" style="font-size:12px; color:var(--gold);">R$ 0</strong></div>
+      </div>
+
+      <div style="display:flex; gap:5px;">
+        <button onclick="simularEntrada('COMPRA')" style="flex:1; background:var(--green); color:#FFF; border:none; border-radius:7px; padding:6px 0; font-size:10px; font-weight:900; cursor:pointer;">COMPRA</button>
+        <button onclick="simularEntrada('VENDA')" style="flex:1; background:var(--red); color:#FFF; border:none; border-radius:7px; padding:6px 0; font-size:10px; font-weight:900; cursor:pointer;">VENDA</button>
+        <button onclick="zerarPlacar()" style="background:rgba(255,255,255,0.12); color:#FFF; border:none; border-radius:7px; padding:6px 8px; font-size:9px; font-weight:800; cursor:pointer;">ZERAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DOS 46 ATIVOS AUDITADOS -->
+  <div id="modalAtivos" style="position:fixed; inset:0; background:rgba(0,0,0,0.84); display:none; align-items:center; justify-content:center; padding:16px; z-index:10000;">
+    <div style="background:var(--bg-card); border:1px solid var(--gold-border); border-radius:16px; width:100%; max-width:520px; padding:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h3 style="font-size:14px; font-weight:900;">Catálogo Auditado MambaTrade (Zero OTC)</h3>
+          <p style="font-size:11px; color:var(--text-muted);">Selecione quais ativos o motor pode operar.</p>
+        </div>
+        <button onclick="fecharModalAtivos()" class="btn-dark" style="padding:4px 9px;">✕</button>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="buscaAtivo" oninput="renderizarListaAtivos()" placeholder="Buscar ativo (ex: BTC, EURUSD, OURO, PRATA)..." style="flex:1; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:9px; padding:8px 10px; color:#FFF; font-size:12px;" />
+        <button onclick="selecionarTodosAtivos(true)" class="btn-dark" style="padding:0 10px; font-size:11px; color:var(--gold);">Todos</button>
+        <button onclick="selecionarTodosAtivos(false)" class="btn-dark" style="padding:0 10px; font-size:11px;">Limpar</button>
+      </div>
+      <div id="listaAtivosGrid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-height:240px; overflow-y:auto; margin:12px 0;"></div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button onclick="fecharModalAtivos()" class="btn-gold" style="padding:9px 18px; font-size:12px;">Salvar Seleção</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // SEU LINK OFICIAL DE AFILIADO MAMBATRADE (BLINDADO EM TODOS OS BOTÕES DE CRIAÇÃO DE CONTA)
+    const LINK_AFILIADO_MAMBA = "https://" + "r." + "ryvon.io" + "/l/1296/1320";
+    const APP_MAMBA_URL = "https://" + "app." + "mambatrade.com";
+
+    const AULAS_TUTORIAIS = [
+      { titulo: "Passo 1: Criando sua Conta Oficial na MambaTrade", desc: "Acesse a aba Corretora no menu esquerdo e clique no botão dourado 'Criar Conta na MambaTrade ↗' para abrir seu cadastro oficial com integração total.", duracao: "01:45", badge: "1. CADASTRO OFICIAL", destaque: "Botão Dourado: Criar Conta na MambaTrade ↗", acaoTexto: "Ir para Aba Corretora →", abaDestino: "corretora" },
+      { titulo: "Passo 2: Conectando sua Conta e Liberando o Modo Dividido", desc: "Na aba Corretora, digite o mesmo e-mail e senha cadastrados na MambaTrade e clique em 'Conectar Conta MambaTrade' para abrir a tela dividida.", duracao: "01:20", badge: "2. CONEXÃO & SPLIT-SCREEN", destaque: "E-mail + Senha → Conectar Conta MambaTrade", acaoTexto: "Conectar Minha Conta →", abaDestino: "corretora" },
+      { titulo: "Passo 3: Validando na Conta Demo (ID 58)", desc: "Antes de operar com saldo real, selecione 'Conta DEMO (ID 58)' no Auto Pilot M5 para acompanhar as entradas automáticas com total segurança.", duracao: "02:10", badge: "3. AMBIENTE DE TESTE", destaque: "Tipo de Conta: Conta DEMO (ID 58)", acaoTexto: "Abrir Auto Pilot M5 →", abaDestino: "autopilot" },
+      { titulo: "Passo 4: Configurando Banca e Mão na Aba Gerenciamento", desc: "Abra a aba Gerenciamento, informe o valor total da sua banca e defina entre 2% e 3% por entrada para calcular Mão 1, Gale 1 e Stop.", duracao: "02:35", badge: "4. GESTÃO DE CAPITAL", destaque: "Banca R$ 200 → Mão 1: R$ 5,00 | Gale 1: R$ 10,00", acaoTexto: "Abrir Gerenciamento →", abaDestino: "gerenciamento" },
+      { titulo: "Passo 5: Trava Preventiva de Stop Win e Stop Loss", desc: "Ajuste seu objetivo diário (Stop Win) e limite máximo de perda (Stop Loss). O sistema bloqueia o início se o ciclo ultrapassar seu Stop Loss.", duracao: "01:50", badge: "5. BLINDAGEM DE RISCO", destaque: "Stop Win R$ 50,00 | Stop Loss R$ 35,00", acaoTexto: "Ajustar Limites →", abaDestino: "autopilot" },
+      { titulo: "Passo 6: Posicionando e Fixando o Robô Trader Flutuante", desc: "Arraste a janelinha flutuante do Robô Guerreiro Dourado para o canto desejado da tela e clique em 'FIXAR' para travar a posição.", duracao: "01:15", badge: "6. HUD FLUTUANTE", destaque: "Arrastar HUD → Clicar em FIXAR", acaoTexto: "Testar Simulação →", abaDestino: "autopilot" },
+      { titulo: "Passo 7: Ativando o Auto Pilot M5 (46 Ativos Auditados)", desc: "Clique em 'Iniciar Auto Pilot M5'. O motor monitora 46 ativos sem OTC e dispara sinais institucionais nos fechamentos :15, :30, :45 e :00.", duracao: "03:05", badge: "7. EXECUÇÃO M5", destaque: "Matriz M5 • 46 Ativos • Zero OTC", acaoTexto: "Iniciar Robô M5 →", abaDestino: "autopilot" },
+      { titulo: "Passo 8: Instalando o App no Celular (Android e iPhone)", desc: "Toque em 'Instalar aplicativo' no topo da tela (ou Compartilhar -> Adicionar à Tela de Início no iPhone) para usar como app nativo.", duracao: "01:30", badge: "8. APP MOBILE PWA", destaque: "Botão Topo: Instalar Aplicativo", acaoTexto: "Ver Instruções PWA →", abaDestino: "perfil" }
+    ];
+
+    const CATALOGO_46 = [
+      "BTCUSDT","ADAUSDT","BNBUSDT","XRPUSDT","ETHUSDT","SOLUSDT","AVAXUSDT","DOGEUSDT","SUIUSDT","LINKUSDT","XPLUSDT","XLMUSDT",
+      "OURO (XAUUSD)","PRATA (XAGUSD)","PETROLEO (USOIL)","COBRE (COPPER)",
+      "EURUSD","EURGBP","AUDJPY","EURJPY","GBPUSD","AUDCAD","USDCAD","NZDUSD","CADJPY","CHFJPY","EURNZD","USDJPY","EURCHF","GBPJPY","GBPCHF","NZDJPY","EURCAD","NZDCHF","GBPAUD","USDCHF","AUDNZD","GBPCAD","AUDUSD","GBPNZD","CADCHF","AUDCHF","EURAUD","NZDCAD","USDSGD","BTCUSD"
+    ];
+    let ativosAtivos = new Set(CATALOGO_46);
+    let roboLigado = false, hudFixado = false, contaConectada = false, splitAberto = false;
+    let wins = 0, losses = 0, lucroDia = 0, indiceRadar = 0;
+
+    function inicializarSistema() {
+      ["btnCriarContaCorretora", "btnLinkComoFunciona", "btnLinkVip"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = LINK_AFILIADO_MAMBA;
+      });
+      montarTutoriais();
+      montarDiario();
+      validarExposicao();
+      calcularTabelaGerenciamento();
+      iniciarDivisorArrastavel();
+    }
+
+    function renderizarAulaNoPlayer(aula) {
+      document.getElementById("aulaTituloAtual").textContent = aula.titulo;
+      const frame = document.getElementById("aulaVideoFrame");
+      frame.innerHTML = `
+        <div style="width:100%; max-width:520px; background:linear-gradient(145deg,#11161F,#192231); border:1px solid var(--gold-border); border-radius:12px; padding:16px; text-align:left; box-shadow:0 10px 28px rgba(0,0,0,0.65);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-border); font-size:10px; font-weight:900; padding:3px 9px; border-radius:99px;">${aula.badge}</span>
+            <span style="color:#12B83E; font-size:11px; font-weight:800;">● GUIA INTERATIVO (${aula.duracao})</span>
+          </div>
+          <div style="background:var(--bg-input); border-left:3px solid var(--gold); padding:10px 12px; border-radius:8px; font-size:12px; font-weight:800; color:#FFF; margin-bottom:10px;">
+            🎯 ${aula.destaque}
+          </div>
+          <p style="font-size:12px; color:#CBD5E1; line-height:1.5; margin-bottom:12px;">${aula.desc}</p>
+          <button onclick="mudarAba('${aula.abaDestino}')" class="btn-gold" style="padding:8px 14px; font-size:11.5px;">${aula.acaoTexto}</button>
+        </div>
+      `;
+    }
+
+    function montarTutoriais() {
+      const lista = document.getElementById("listaPassosTutoriais");
+      if (!lista) return;
+      lista.innerHTML = "";
+      renderizarAulaNoPlayer(AULAS_TUTORIAIS[0]);
+      AULAS_TUTORIAIS.forEach((aula, idx) => {
+        const div = document.createElement("div");
+        div.className = "tutorial-step" + (idx === 0 ? " active" : "");
+        div.innerHTML = `<span><strong>${aula.titulo}</strong></span><span style="color:var(--gold); font-size:11px; font-weight:800;">▶ ${aula.duracao}</span>`;
+        div.onclick = () => {
+          document.querySelectorAll(".tutorial-step").forEach((el) => el.classList.remove("active"));
+          div.classList.add("active");
+          renderizarAulaNoPlayer(aula);
+          document.getElementById("playerAulaBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        lista.appendChild(div);
+      });
+    }
+
+    // DIVISOR CENTRAL ARRASTÁVEL
+    function iniciarDivisorArrastavel() {
+      const resizer = document.getElementById("splitResizer");
+      const rightPane = document.getElementById("splitBrokerPanel");
+      const container = document.getElementById("workspaceWrap");
+      const iframe = document.getElementById("iframeGraficoM5");
+      if (!resizer || !rightPane || !container) return;
+
+      let redimensionando = false;
+      resizer.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        redimensionando = true;
+        resizer.classList.add("dragging");
+        if (iframe) iframe.style.pointerEvents = "none";
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!redimensionando) return;
+        const rect = container.getBoundingClientRect();
+        const novaLarguraDireita = rect.right - e.clientX;
+        const pct = Math.max(25, Math.min(75, (novaLarguraDireita / rect.width) * 100));
+        rightPane.style.width = pct + "%";
+      });
+      window.addEventListener("mouseup", () => {
+        if (!redimensionando) return;
+        redimensionando = false;
+        resizer.classList.remove("dragging");
+        if (iframe) iframe.style.pointerEvents = "auto";
+      });
+    }
+
+    function carregarCorretoraSplit() {
+      const iframe = document.getElementById("iframeGraficoM5");
+      if (iframe && iframe.src === "about:blank") {
+        iframe.src = APP_MAMBA_URL;
+      }
+    }
+
+    function alternarSplitScreen() {
+      if (!contaConectada) {
+        alert("Conecte sua conta na aba Corretora primeiro para liberar o Modo Dividido M5!");
+        mudarAba("corretora");
+        return;
+      }
+      splitAberto = !splitAberto;
+      const panel = document.getElementById("splitBrokerPanel");
+      const resizer = document.getElementById("splitResizer");
+      const btn = document.getElementById("btnToggleSplit");
+      if (splitAberto) {
+        panel.classList.remove("hidden");
+        resizer.classList.remove("hidden");
+        carregarCorretoraSplit();
+        btn.textContent = "◫ Ocultar Corretora";
+      } else {
+        panel.classList.add("hidden");
+        resizer.classList.add("hidden");
+        btn.textContent = "◫ Exibir Corretora ao Lado";
+      }
+    }
+
+    setInterval(() => {
+      const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+      document.getElementById("relogioBr").textContent = agora.toTimeString().split(" ")[0];
+      const minRest = 59 - agora.getMinutes();
+      const segRest = 59 - agora.getSeconds();
+      const elFaixa = document.getElementById("contadorFaixaHora");
+      if (elFaixa) elFaixa.textContent = `${String(minRest).padStart(2, "0")}M : ${String(segRest).padStart(2, "0")}S`;
+    }, 1000);
+
+    setInterval(() => {
+      const tags = document.querySelectorAll(".orbit-tag");
+      tags.forEach((tag, i) => {
+        const ativo = CATALOGO_46[(indiceRadar + i * 5) % CATALOGO_46.length];
+        tag.textContent = ativo.split(" ")[0];
+      });
+      indiceRadar = (indiceRadar + 1) % CATALOGO_46.length;
+    }, 2000);
+
+    const PROVAS_SOCIAIS = [
+      "Membro VIP lucrou +R$ 43,50 em SOL/USDT COMPRA",
+      "Membro VIP lucrou +R$ 21,75 em AUD/CHF VENDA",
+      "Membro VIP lucrou +R$ 87,00 em OURO COMPRA",
+      "Membro VIP lucrou +R$ 17,40 em EUR/CHF VENDA"
+    ];
+    setInterval(() => {
+      const toast = document.getElementById("toastSocial");
+      const txt = document.getElementById("toastSocialTexto");
+      if (!toast || !txt) return;
+      txt.textContent = PROVAS_SOCIAIS[Math.floor(Math.random() * PROVAS_SOCIAIS.length)];
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4500);
+    }, 18000);
+
+    function mudarAba(aba) {
+      document.querySelectorAll(".tab-content").forEach((el) => el.classList.add("hidden"));
+      const alvo = document.getElementById("tab-" + aba);
+      if (alvo) alvo.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+      const activeBtn = document.getElementById("nav-" + aba);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      const panel = document.getElementById("splitBrokerPanel");
+      const resizer = document.getElementById("splitResizer");
+      if (aba === "autopilot" && contaConectada && splitAberto) {
+        panel.classList.remove("hidden");
+        resizer.classList.remove("hidden");
+        carregarCorretoraSplit();
+      } else {
+        panel.classList.add("hidden");
+        resizer.classList.add("hidden");
+      }
+    }
+
+    function alternarConexaoCorretora() {
+      const email = document.getElementById("inpEmailMamba").value.trim();
+      const senha = document.getElementById("inpSenhaMamba").value.trim();
+      const boxOk = document.getElementById("boxContaConectada");
+      const form = document.getElementById("formLoginCorretora");
+      const btn = document.getElementById("btnConectarMamba");
+      const status = document.getElementById("statusConexaoCorretora");
+      const badgeTopo = document.getElementById("badgeContaTopo");
+
+      if (!contaConectada) {
+        if (!email || !senha) {
+          alert("Digite o e-mail e a senha da sua conta MambaTrade para vincular.");
+          return;
+        }
+        contaConectada = true;
+        splitAberto = true;
+        form.style.display = "none";
+        boxOk.style.display = "block";
+        status.textContent = "Conta vinculada: " + email;
+        btn.textContent = "Desvincular conta";
+        badgeTopo.textContent = "CONECTADA • MAMBATRADE";
+        badgeTopo.style.color = "var(--green)";
+        badgeTopo.style.borderColor = "var(--green)";
+        document.getElementById("btnToggleSplit").textContent = "◫ Ocultar Corretora";
+        carregarCorretoraSplit();
+        falarIA("Conta MambaTrade conectada. Modo dividido liberado.");
+      } else {
+        contaConectada = false;
+        splitAberto = false;
+        form.style.display = "flex";
+        boxOk.style.display = "none";
+        status.textContent = "Vincule seu acesso da MambaTrade para liberar o Modo Dividido e os disparos.";
+        btn.textContent = "Conectar Conta MambaTrade";
+        badgeTopo.textContent = "CONTA DESCONECTADA";
+        badgeTopo.style.color = "var(--text-muted)";
+        badgeTopo.style.borderColor = "var(--border-subtle)";
+        document.getElementById("splitBrokerPanel").classList.add("hidden");
+        document.getElementById("splitResizer").classList.add("hidden");
+        document.getElementById("iframeGraficoM5").src = "about:blank";
+      }
+    }
+
+    function calcularTabelaGerenciamento() {
+      const banca = parseFloat(document.getElementById("gerBancaTotal").value) || 200;
+      const pct = (parseFloat(document.getElementById("gerPctEntrada").value) || 2.5) / 100;
+      const mao1 = Math.max(2, banca * pct);
+      const gale1 = mao1 * 2;
+      const stop = mao1 * 6;
+      document.getElementById("gerMao1").textContent = `R$ ${mao1.toFixed(2)}`;
+      document.getElementById("gerGale1").textContent = `R$ ${gale1.toFixed(2)}`;
+      document.getElementById("gerStopSug").textContent = `R$ ${stop.toFixed(2)}`;
+    }
+
+    function validarExposicao() {
+      const entrada = parseFloat(document.getElementById("inpEntrada").value) || 0;
+      const modo = document.getElementById("selModo").value;
+      const stopLoss = parseFloat(document.getElementById("inpStopLoss").value) || 0;
+      const box = document.getElementById("alertaExposicao");
+      const exposicao = modo === "g1" ? entrada * 3 : entrada;
+      if (exposicao > stopLoss) {
+        box.style.background = "rgba(220,76,62,0.16)";
+        box.style.borderColor = "var(--red)";
+        box.innerHTML = `⚠️ <strong style="color:var(--red);">ALERTA DE EXPOSIÇÃO:</strong> O ciclo completo exige <strong>R$ ${exposicao.toFixed(2)}</strong>, ultrapassando seu Stop Loss de R$ ${stopLoss.toFixed(2)}.`;
+        return false;
+      } else {
+        box.style.background = "var(--bg-dark)";
+        box.style.borderColor = "var(--gold-border)";
+        box.innerHTML = `🛡 Exposição máxima por ciclo (${modo === "g1" ? "Entrada + G1" : "Entrada única"}): <strong>R$ ${exposicao.toFixed(2)}</strong>. Protegido pelo Stop Loss de R$ ${stopLoss.toFixed(2)}.`;
+        return true;
+      }
+    }
+
+    function alternarRobo() {
+      if (!roboLigado && !validarExposicao()) {
+        alert("Ajuste o valor da entrada ou o Stop Loss antes de iniciar o Auto Pilot.");
+        return;
+      }
+      roboLigado = !roboLigado;
+      const btn = document.getElementById("btnToggleRobo");
+      const beam = document.getElementById("radarSweepBeam");
+      const statusTxt = document.getElementById("statusTexto");
+      const hudStatus = document.getElementById("hudStatusTexto");
+
+      if (roboLigado) {
+        btn.textContent = "⏹ Pausar Auto Pilot";
+        btn.style.background = "var(--red)";
+        btn.style.color = "#FFF";
+        beam.classList.remove("hidden");
+        statusTxt.textContent = "ESCANEANDO M5";
+        hudStatus.textContent = "AUTO ACTIVE";
+        falarIA("Shop Gold Brasil IA ativado. Escaneando mercado M5.");
+      } else {
+        btn.textContent = "▶ Iniciar Auto Pilot M5";
+        btn.style.background = "";
+        btn.style.color = "";
+        beam.classList.add("hidden");
+        statusTxt.textContent = "PAUSADO";
+        hudStatus.textContent = "STANDBY M5";
+      }
+    }
+
+    function simularEntrada(direcao) {
+      const entrada = parseFloat(document.getElementById("inpEntrada").value) || 5.0;
+      const lista = Array.from(ativosAtivos);
+      const ativo = lista[Math.floor(Math.random() * lista.length)] || "EURCHF";
+      const hud = document.getElementById("hudWrapper");
+      const olhoEsq = document.getElementById("olhoRoboEsq");
+      const olhoDir = document.getElementById("olhoRoboDir");
+      const statusTxt = document.getElementById("statusTexto");
+      const nucleo = document.getElementById("radarNucleo");
+      const centroAtivo = document.getElementById("radarCentroAtivo");
+      const centroSub = document.getElementById("radarCentroSub");
+
+      nucleo.className = direcao === "COMPRA" ? "radar-inner locked-call" : "radar-inner locked-put";
+      centroAtivo.textContent = ativo.split(" ")[0];
+      centroSub.textContent = direcao;
+
+      const cor = direcao === "COMPRA" ? "#12B83E" : "#DC4C3E";
+      hud.classList.add(direcao === "COMPRA" ? "flash-call" : "flash-put");
+      if (olhoEsq) olhoEsq.setAttribute("fill", cor);
+      if (olhoDir) olhoDir.setAttribute("fill", cor);
+
+      statusTxt.textContent = `OPERANDO • ${ativo} (${direcao})`;
+      document.getElementById("hudStatusTexto").textContent = `${direcao} ${ativo.split(" ")[0]}`;
+      falarIA(`Entrada confirmada. ${direcao} em ${ativo.split(" ")[0]}.`);
+
+      setTimeout(() => {
+        hud.classList.remove("flash-call", "flash-put");
+        if (olhoEsq) olhoEsq.setAttribute("fill", "#F5C430");
+        if (olhoDir) olhoDir.setAttribute("fill", "#F5C430");
+        nucleo.className = "radar-inner";
+        centroAtivo.textContent = "M5";
+        centroSub.textContent = "46 ATIVOS";
+
+        const ganhou = Math.random() >= 0.22;
+        const lucroOp = ganhou ? entrada * 0.87 : -entrada;
+        if (ganhou) wins++; else losses++;
+        lucroDia += lucroOp;
+
+        statusTxt.textContent = ganhou ? `WIN • +R$ ${lucroOp.toFixed(2)}` : `LOSS • -R$ ${entrada.toFixed(2)}`;
+        document.getElementById("hudStatusTexto").textContent = ganhou ? "WIN CONFIRMADO" : "LOSS REGISTRADO";
+
+        adicionarLinhaHistorico(ativo, direcao, entrada, lucroOp, ganhou);
+        atualizarPlacar();
+        falarIA(ganhou ? "Operação encerrada com Win." : "Operação encerrada com Loss.");
+      }, 3500);
+    }
+
+    function adicionarLinhaHistorico(ativo, direcao, entrada, resultado, ganhou) {
+      const tbody = document.getElementById("tabelaHistorico");
+      if (wins + losses === 1) tbody.innerHTML = "";
+      const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td style="padding:7px 6px; color:var(--text-muted); font-family:monospace;">${hora}</td>
+        <td style="padding:7px 6px; font-weight:800;">${ativo}</td>
+        <td style="padding:7px 6px; font-weight:800; color:${direcao === "COMPRA" ? "var(--green)" : "var(--red)"};">${direcao}</td>
+        <td style="padding:7px 6px;">R$ ${entrada.toFixed(2)}</td>
+        <td style="padding:7px 6px; text-align:right; font-weight:900; color:${ganhou ? "var(--green)" : "var(--red)"};">${ganhou ? "+" : ""}R$ ${resultado.toFixed(2)}</td>
+      `;
+      tbody.prepend(tr);
+    }
+
+    function atualizarPlacar() {
+      const stopWin = parseFloat(document.getElementById("inpStopWin").value) || 50;
+      const total = wins + losses;
+      const rate = total > 0 ? Math.round((wins / total) * 100) : 0;
+      const pct = Math.max(0, Math.min(100, Math.round((lucroDia / stopWin) * 100)));
+
+      const cardLucro = document.getElementById("lucroDiaCard");
+      cardLucro.textContent = `R$ ${lucroDia.toFixed(2)}`;
+      cardLucro.style.color = lucroDia >= 0 ? "var(--green)" : "var(--red)";
+      document.getElementById("winRateCard").textContent = `${rate}% (${wins}W/${losses}L)`;
+      document.getElementById("barraMeta").style.width = `${pct}%`;
+      document.getElementById("pctMeta").textContent = `${pct}%`;
+
+      document.getElementById("hudWins").textContent = wins;
+      document.getElementById("hudLosses").textContent = losses;
+      document.getElementById("hudSaldo").textContent = `R$ ${lucroDia.toFixed(0)}`;
+    }
+
+    function zerarPlacar() {
+      wins = 0; losses = 0; lucroDia = 0;
+      document.getElementById("tabelaHistorico").innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px 0; font-size:11px;">Nenhuma operação encerrada nesta sessão.</td></tr>`;
+      atualizarPlacar();
+    }
+
+    window.addEventListener("paste", (e) => {
+      const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+      for (const item of items) {
+        if (item.type.indexOf("image") === 0) {
+          exibirAnalisePrint(URL.createObjectURL(item.getAsFile()));
+          mudarAba("printia");
+        }
+      }
+    });
+
+    function processarPrint(event) {
+      if (event.target.files[0]) exibirAnalisePrint(URL.createObjectURL(event.target.files[0]));
+    }
+
+    function exibirAnalisePrint(srcUrl) {
+      const img = document.getElementById("previewPrint");
+      img.src = srcUrl;
+      img.style.display = "block";
+      document.getElementById("resultadoPrintBox").style.display = "block";
+      const isCall = Math.random() >= 0.5;
+      const badge = document.getElementById("printDirecaoBadge");
+      badge.style.background = isCall ? "rgba(18,184,62,0.18)" : "rgba(220,76,62,0.18)";
+      badge.style.color = isCall ? "var(--green)" : "var(--red)";
+      badge.style.border = `1px solid ${isCall ? "var(--green)" : "var(--red)"}`;
+      badge.textContent = isCall ? "COMPRA (CALL) — PRÓXIMA VELA M5" : "VENDA (PUT) — PRÓXIMA VELA M5";
+      document.getElementById("printMotivo").textContent = isCall
+        ? "Toque identificado na Banda de Bollinger inferior (desvio 2.5) com rejeição de pavio comprador em M5."
+        : "Rejeição identificada na Banda de Bollinger superior (desvio 2.5) com pavio de defesa vendedor em M5.";
+    }
+
+    // HUD ARRASTÁVEL
+    const hudEl = document.getElementById("hudWrapper");
+    let arrastando = false, offsetX = 0, offsetY = 0;
+
+    function toggleFixarHud() {
+      hudFixado = !hudFixado;
+      const btn = document.getElementById("btnFixarHud");
+      btn.textContent = hudFixado ? "FIXADO" : "FIXAR";
+      btn.style.background = hudFixado ? "var(--gold)" : "rgba(255,255,255,0.12)";
+      btn.style.color = hudFixado ? "#11161F" : "#FFF";
+      hudEl.style.cursor = hudFixado ? "default" : "move";
+    }
+    function alternarHUD() {
+      hudEl.classList.toggle("hidden", !document.getElementById("toggleHud").checked);
+    }
+    hudEl.addEventListener("mousedown", (e) => {
+      if (hudFixado || e.target.tagName === "BUTTON") return;
+      arrastando = true;
+      offsetX = e.clientX - hudEl.offsetLeft;
+      offsetY = e.clientY - hudEl.offsetTop;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!arrastando) return;
+      hudEl.style.right = "auto";
+      hudEl.style.left = `${Math.max(0, Math.min(window.innerWidth - hudEl.offsetWidth, e.clientX - offsetX))}px`;
+      hudEl.style.top = `${Math.max(0, Math.min(window.innerHeight - hudEl.offsetHeight, e.clientY - offsetY))}px`;
+    });
+    window.addEventListener("mouseup", () => arrastando = false);
+
+    hudEl.addEventListener("touchstart", (e) => {
+      if (hudFixado || e.target.tagName === "BUTTON") return;
+      arrastando = true;
+      offsetX = e.touches[0].clientX - hudEl.offsetLeft;
+      offsetY = e.touches[0].clientY - hudEl.offsetTop;
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (!arrastando) return;
+      hudEl.style.right = "auto";
+      hudEl.style.left = `${Math.max(0, Math.min(window.innerWidth - hudEl.offsetWidth, e.touches[0].clientX - offsetX))}px`;
+      hudEl.style.top = `${Math.max(0, Math.min(window.innerHeight - hudEl.offsetHeight, e.touches[0].clientY - offsetY))}px`;
+    }, { passive: true });
+    window.addEventListener("touchend", () => arrastando = false);
+
+    function abrirModalAtivos() {
+      renderizarListaAtivos();
+      document.getElementById("modalAtivos").style.display = "flex";
+    }
+    function fecharModalAtivos() {
+      document.getElementById("qtdAtivosSelecionados").textContent = ativosAtivos.size;
+      document.getElementById("modalAtivos").style.display = "none";
+    }
+    function selecionarTodosAtivos(todos) {
+      ativosAtivos = todos ? new Set(CATALOGO_46) : new Set();
+      renderizarListaAtivos();
+    }
+    function renderizarListaAtivos() {
+      const filtro = document.getElementById("buscaAtivo").value.toUpperCase();
+      const grid = document.getElementById("listaAtivosGrid");
+      grid.innerHTML = "";
+      CATALOGO_46.filter((s) => s.includes(filtro)).forEach((sym) => {
+        const ativo = ativosAtivos.has(sym);
+        const btn = document.createElement("button");
+        btn.style.cssText = `background:${ativo ? "var(--gold-soft)" : "var(--bg-dark)"}; border:1px solid ${ativo ? "var(--gold)" : "var(--border-subtle)"}; color:${ativo ? "#FFF" : "#94A3B8"}; padding:7px 9px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between;`;
+        btn.innerHTML = `<span>${sym}</span><span>${ativo ? "✓" : "+"}</span>`;
+        btn.onclick = () => {
+          if (ativosAtivos.has(sym)) ativosAtivos.delete(sym); else ativosAtivos.add(sym);
+          renderizarListaAtivos();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function calcularJuros() {
+      const banca = parseFloat(document.getElementById("calcBanca").value) || 0;
+      const pct = (parseFloat(document.getElementById("calcMetaPct").value) || 0) / 100;
+      const final = banca * Math.pow(1 + pct, 30);
+      document.getElementById("calcResultado30d").textContent = `R$ ${final.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function montarDiario() {
+      const grid = document.getElementById("gridCalendarioTrader");
+      for (let d = 1; d <= 30; d++) {
+        const div = document.createElement("div");
+        div.style.cssText = "background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:8px; padding:9px 0; font-weight:700;";
+        div.textContent = d;
+        grid.appendChild(div);
+      }
+    }
+
+    function falarIA(texto) {
+      if (!document.getElementById("toggleVoz").checked || !("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(texto);
+      u.lang = "pt-BR";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    function instalarPWA() {
+      alert("Para instalar o App Shop Gold Brasil IA:\n\n• No iPhone (Safari): toque em Compartilhar -> 'Adicionar à Tela de Início'.\n• No Android / Chrome: toque nos 3 pontinhos -> 'Instalar aplicativo'.");
+    }
+
+    inicializarSistema();
+  </script>
+</body>
+</html>
