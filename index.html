@@ -276,6 +276,7 @@
         <div class="nav-group-title">Inteligência & Gestão</div>
         <button onclick="mudarAba('calendario')" id="nav-calendario" class="nav-btn">🌎 Calendário Econômico</button>
         <button onclick="mudarAba('radar')" id="nav-radar" class="nav-btn">📡 Radar de Mercado</button>
+        <button onclick="mudarAba('insights')" id="nav-insights" class="nav-btn">💡 Insights IA</button>
         <button onclick="mudarAba('analise')" id="nav-analise" class="nav-btn">📊 Análise de Sinais</button>
         <button onclick="mudarAba('gerenciamento')" id="nav-gerenciamento" class="nav-btn">🛡️ Gerenciamento</button>
         <button onclick="mudarAba('calculadoras')" id="nav-calculadoras" class="nav-btn">🧮 Juros Compostos</button>
@@ -655,46 +656,155 @@
             </div>
           </div>
         </div>
-        <!-- 9. RADAR DE MERCADO -->
+        
+        <!-- 9. RADAR DE MERCADO DINÂMICO (FAROL HORA A HORA + TOP ATIVOS) -->
         <div id="tab-radar" class="tab-content hidden">
           <div class="card card-gold">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
               <div>
-                <span style="font-size:10px; font-weight:800; color:var(--gold); text-transform:uppercase;">Radar Institucional por Faixa</span>
-                <h2 style="font-size:18px; font-weight:900; margin-top:2px;">● Faixa Verde • Janela Ativa</h2>
+                <span style="font-size:10px; font-weight:800; color:var(--gold); text-transform:uppercase;">Radar Institucional por Faixa • Atualizado Hora a Hora</span>
+                <h2 id="radarTituloPrincipal" style="font-size:18px; font-weight:900; margin-top:2px;">● Farol de Mercado Ao Vivo</h2>
               </div>
-              <span id="contadorFaixaHora" style="background:var(--bg-dark); border:1px solid var(--gold-border); padding:6px 12px; border-radius:9px; font-family:monospace; font-size:12px; color:var(--gold); font-weight:800;">--M : --S</span>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button onclick="carregarInteligenciaServidor(7)" class="btn-dark" style="padding:6px 10px; font-size:11px; color:var(--gold);">↻ Atualizar</button>
+                <span id="contadorFaixaHora" style="background:var(--bg-dark); border:1px solid var(--gold-border); padding:6px 12px; border-radius:9px; font-family:monospace; font-size:12px; color:var(--gold); font-weight:800;">--M : --S</span>
+              </div>
             </div>
-            <div class="grid-3">
-              <div style="background:var(--bg-dark); padding:13px; border-radius:12px; border:1px solid var(--border-subtle);">
-                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">FAIXA ANTERIOR</span>
-                <p style="font-size:15px; font-weight:900; margin:4px 0;">82.4% Acerto</p>
-                <p style="font-size:11px; color:var(--amber);">Faixa Amarela — opere com moderação e siga o gerenciamento.</p>
-                <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">Melhores: SOLUSDT, EURCHF</p>
+            <div class="grid-3" id="gridFaixasHorarias">
+              <div id="cardFaixaAnterior" style="background:var(--bg-dark); padding:13px; border-radius:12px; border:1px solid var(--border-subtle);">
+                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">FAIXA ANTERIOR (<span id="faixaAntHora">--:--</span>)</span>
+                <p id="faixaAntTaxa" style="font-size:15px; font-weight:900; margin:4px 0;">--% Acerto</p>
+                <p id="faixaAntDesc" style="font-size:11px; color:var(--amber);">Carregando análise...</p>
+                <p id="faixaAntMelhores" style="font-size:10px; color:var(--text-muted); margin-top:8px;">Melhores: --</p>
               </div>
-              <div style="background:rgba(18,184,62,0.12); padding:13px; border-radius:12px; border:1.5px solid var(--green);">
-                <span style="font-size:10px; color:var(--green); font-weight:800;">JANELA EM ANÁLISE</span>
-                <p style="font-size:15px; font-weight:900; margin:4px 0; color:#FFF;">Faixa Verde — Alta Precisão</p>
-                <p style="font-size:11px; color:#CBD5E1;">Excelente fluidez institucional M5 e respeito às Bandas de Bollinger.</p>
-                <p style="font-size:10px; color:var(--green); margin-top:8px; font-weight:700;">Melhores: AUDCHF, BTCUSDT, OURO</p>
+              <div id="cardFaixaAtual" style="background:rgba(18,184,62,0.12); padding:13px; border-radius:12px; border:1.5px solid var(--green);">
+                <span id="faixaAtualBadge" style="font-size:10px; color:var(--green); font-weight:800;">JANELA EM ANÁLISE (<span id="faixaAtualHora">--:--</span>)</span>
+                <p id="faixaAtualTitulo" style="font-size:15px; font-weight:900; margin:4px 0; color:#FFF;">Carregando...</p>
+                <p id="faixaAtualDesc" style="font-size:11px; color:#CBD5E1;">Analisando fluxo institucional M5...</p>
+                <p id="faixaAtualMelhores" style="font-size:10px; color:var(--green); margin-top:8px; font-weight:700;">Melhores: --</p>
               </div>
-              <div style="background:var(--bg-dark); padding:13px; border-radius:12px; border:1px solid rgba(220,76,62,0.35);">
-                <span style="font-size:10px; color:var(--red); font-weight:800;">PRÓXIMA FAIXA (ROLLOVER)</span>
-                <p style="font-size:15px; font-weight:900; margin:4px 0;">17:55 às 20:50</p>
-                <p style="font-size:11px; color:var(--red);">Faixa Vermelha Forex — apenas as 12 Criptos 24/7 ficam abertas.</p>
-                <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">Melhores: SOLUSDT, ETHUSDT</p>
+              <div id="cardFaixaProxima" style="background:var(--bg-dark); padding:13px; border-radius:12px; border:1px solid var(--border-subtle);">
+                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">PRÓXIMA FAIXA (<span id="faixaProxHora">--:--</span>)</span>
+                <p id="faixaProxTitulo" style="font-size:15px; font-weight:900; margin:4px 0;">--</p>
+                <p id="faixaProxDesc" style="font-size:11px; color:#CBD5E1;">Projeção da próxima janela horária...</p>
+                <p id="faixaProxMelhores" style="font-size:10px; color:var(--text-muted); margin-top:8px;">Melhores: --</p>
               </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-size:13px; font-weight:900; color:var(--gold);">🏆 Top Ativos por Assertividade</h3>
+                <div style="display:flex; gap:4px;">
+                  <button onclick="carregarInteligenciaServidor(7)" class="btn-dark" style="padding:3px 8px; font-size:10px;">7d</button>
+                  <button onclick="carregarInteligenciaServidor(14)" class="btn-dark" style="padding:3px 8px; font-size:10px;">14d</button>
+                  <button onclick="carregarInteligenciaServidor(30)" class="btn-dark" style="padding:3px 8px; font-size:10px;">30d</button>
+                </div>
+              </div>
+              <div id="listaTopAtivosRadar" style="display:flex; flex-direction:column; gap:7px;"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:13px; font-weight:900; color:var(--gold); margin-bottom:10px;">🕒 Assertividade por Hora (Brasília)</h3>
+              <div id="listaPorHoraRadar" style="display:flex; flex-direction:column; gap:7px; max-height:260px; overflow-y:auto;"></div>
             </div>
           </div>
         </div>
 
-        <!-- 10. ANÁLISE DE SINAIS -->
+        <!-- 9B. INSIGHTS AUTOMÁTICOS DA IA -->
+        <div id="tab-insights" class="tab-content hidden">
+          <div class="card card-gold">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <div>
+                <span style="font-size:10px; font-weight:800; color:var(--gold); text-transform:uppercase;">Diagnóstico Inteligente em Tempo Real</span>
+                <h2 style="font-size:18px; font-weight:900; margin-top:2px;">💡 Insights Automáticos da IA</h2>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button onclick="carregarInteligenciaServidor(1)" class="btn-dark" style="padding:6px 11px; font-size:11px;">Hoje</button>
+                <button onclick="carregarInteligenciaServidor(7)" class="btn-dark" style="padding:6px 11px; font-size:11px; color:var(--gold); border-color:var(--gold-border);">Semana</button>
+                <button onclick="carregarInteligenciaServidor(30)" class="btn-dark" style="padding:6px 11px; font-size:11px;">Mês</button>
+              </div>
+            </div>
+            <div id="listaInsightsIA" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- 10. ANÁLISE DE SINAIS (BI COMPLETO) -->
         <div id="tab-analise" class="tab-content hidden">
-          <div class="card">
-            <h2 style="font-size:14px; font-weight:900; color:var(--gold); margin-bottom:12px;">📊 Análise de Desempenho (CALL vs PUT)</h2>
-            <div class="grid-2">
-              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(18,184,62,0.35);"><span style="font-size:11px; color:var(--text-muted);">COMPRA (CALL)</span><p style="font-size:20px; font-weight:900; color:var(--green); margin-top:4px;">84.2% Win</p></div>
-              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(220,76,62,0.35);"><span style="font-size:11px; color:var(--text-muted);">VENDA (PUT)</span><p style="font-size:20px; font-weight:900; color:var(--red); margin-top:4px;">81.7% Win</p></div>
+          <div class="card card-gold">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:16px; font-weight:900; color:var(--gold);">📊 Análise de Sinais & Performance Institucional</h2>
+                <p style="font-size:11px; color:var(--text-muted);">Métricas consolidadas da matriz M5 sem OTC</p>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button onclick="carregarInteligenciaServidor(1)" class="btn-dark" style="padding:6px 11px; font-size:11px;">Hoje</button>
+                <button onclick="carregarInteligenciaServidor(7)" class="btn-dark" style="padding:6px 11px; font-size:11px; color:var(--gold); border-color:var(--gold-border);">7 dias</button>
+                <button onclick="carregarInteligenciaServidor(30)" class="btn-dark" style="padding:6px 11px; font-size:11px;">30 dias</button>
+              </div>
+            </div>
+
+            <div class="grid-4" style="margin-bottom:14px;">
+              <div style="background:var(--bg-dark); padding:12px; border-radius:12px; border:1px solid var(--border-subtle);">
+                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">TOTAL DE SINAIS</span>
+                <p id="biTotalSinais" style="font-size:20px; font-weight:900; margin-top:4px;">0</p>
+                <span id="biSubWinLoss" style="font-size:10.5px; color:var(--text-muted);">0W • 0L</span>
+              </div>
+              <div style="background:var(--bg-dark); padding:12px; border-radius:12px; border:1px solid rgba(18,184,62,0.35);">
+                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">TAXA DE ACERTO</span>
+                <p id="biTaxaAcerto" style="font-size:20px; font-weight:900; color:var(--green); margin-top:4px;">0%</p>
+                <span style="font-size:10.5px; color:var(--green);">Assertividade M5</span>
+              </div>
+              <div style="background:var(--bg-dark); padding:12px; border-radius:12px; border:1px solid var(--gold-border);">
+                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">CONFIANÇA MÉDIA</span>
+                <p id="biConfMedia" style="font-size:20px; font-weight:900; color:var(--gold); margin-top:4px;">0%</p>
+                <span style="font-size:10.5px; color:var(--text-muted);">Score IA</span>
+              </div>
+              <div style="background:var(--bg-dark); padding:12px; border-radius:12px; border:1px solid var(--border-subtle);">
+                <span style="font-size:10px; color:var(--text-muted); font-weight:800;">SEQUÊNCIA MÁXIMA</span>
+                <p id="biSequencia" style="font-size:20px; font-weight:900; color:#FFF; margin-top:4px;">0x</p>
+                <span style="font-size:10.5px; color:var(--text-muted);">Wins consecutivos</span>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(18,184,62,0.35);">
+                <span style="font-size:10.5px; color:var(--green); font-weight:800;">🏆 MELHOR ATIVO</span>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:6px;">
+                  <strong id="biMelhorAtivoNome" style="font-size:17px;">--</strong>
+                  <strong id="biMelhorAtivoTaxa" style="font-size:18px; color:var(--green);">--%</strong>
+                </div>
+              </div>
+              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(220,76,62,0.35);">
+                <span style="font-size:10.5px; color:var(--red); font-weight:800;">⚠️ ATIVO COM MENOR PERFORMANCE</span>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:6px;">
+                  <strong id="biPiorAtivoNome" style="font-size:17px;">--</strong>
+                  <strong id="biPiorAtivoTaxa" style="font-size:18px; color:var(--red);">--%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(18,184,62,0.35);"><span style="font-size:11px; color:var(--text-muted);">COMPRA (CALL)</span><p id="biWrCall" style="font-size:20px; font-weight:900; color:var(--green); margin-top:4px;">85.0% Win</p></div>
+              <div style="background:var(--bg-dark); padding:14px; border-radius:12px; border:1px solid rgba(220,76,62,0.35);"><span style="font-size:11px; color:var(--text-muted);">VENDA (PUT)</span><p id="biWrPut" style="font-size:20px; font-weight:900; color:var(--red); margin-top:4px;">83.0% Win</p></div>
+            </div>
+
+            <h3 style="font-size:12.5px; font-weight:900; color:var(--gold); margin-bottom:8px;">Top Ativos por Volume</h3>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border-subtle); color:var(--text-muted); font-size:10px; text-align:left;">
+                    <th style="padding:7px 6px;">ATIVO</th>
+                    <th style="padding:7px 6px;">OPERAÇÕES</th>
+                    <th style="padding:7px 6px;">WINS</th>
+                    <th style="padding:7px 6px;">LOSSES</th>
+                    <th style="padding:7px 6px;">WIN RATE</th>
+                    <th style="padding:7px 6px; text-align:right;">CONFIANÇA</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaBiAtivos"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2014,6 +2124,104 @@
         ultimoTotalHistorico = hist.length;
       } catch (e) {}
     }, 1500);
+    
+    async function carregarInteligenciaServidor(dias) {
+      try {
+        var r = await fetch(API_BACKEND_URL + "/api/inteligencia?dias=" + (dias || 7));
+        if (!r.ok) return;
+        var d = await r.json();
+        if (!d.ok) return;
+
+        var f = d.faixas;
+        document.getElementById("faixaAntHora").textContent = f.anterior.hora;
+        document.getElementById("faixaAntTaxa").textContent = f.anterior.taxa + "% Acerto";
+        document.getElementById("faixaAntDesc").textContent = f.anterior.desc;
+        document.getElementById("faixaAntMelhores").textContent = "Melhores: " + f.anterior.melhores;
+
+        var corMap = { green: "var(--green)", amber: "var(--amber)", red: "var(--red)" };
+        var bgMap = { green: "rgba(18,184,62,0.12)", amber: "rgba(245,158,11,0.12)", red: "rgba(220,76,62,0.12)" };
+        var cAtual = corMap[f.atual.cor] || "var(--green)";
+        var cardAtual = document.getElementById("cardFaixaAtual");
+        cardAtual.style.background = bgMap[f.atual.cor] || "rgba(18,184,62,0.12)";
+        cardAtual.style.borderColor = cAtual;
+        document.getElementById("faixaAtualBadge").style.color = cAtual;
+        document.getElementById("faixaAtualHora").textContent = f.atual.hora;
+        document.getElementById("faixaAtualTitulo").textContent = f.atual.titulo + " (" + f.atual.taxa + "%)";
+        document.getElementById("faixaAtualDesc").textContent = f.atual.desc;
+        document.getElementById("faixaAtualMelhores").textContent = "Melhores: " + f.atual.melhores;
+        document.getElementById("faixaAtualMelhores").style.color = cAtual;
+        document.getElementById("radarTituloPrincipal").textContent = "● " + f.atual.titulo;
+
+        document.getElementById("faixaProxHora").textContent = f.proxima.hora;
+        document.getElementById("faixaProxTitulo").textContent = f.proxima.titulo;
+        document.getElementById("faixaProxDesc").textContent = f.proxima.desc;
+        document.getElementById("faixaProxMelhores").textContent = "Melhores: " + f.proxima.melhores;
+
+        var elTop = document.getElementById("listaTopAtivosRadar");
+        elTop.innerHTML = "";
+        (d.top_assertividade || []).forEach(function(item) {
+          elTop.innerHTML +=
+            "<div style='background:var(--bg-dark); padding:9px 11px; border-radius:9px; display:flex; justify-content:space-between; align-items:center; font-size:12px;'>" +
+              "<div><strong>" + item.ativo + "</strong> <span style='color:var(--text-muted); font-size:10.5px;'>(" + item.ops + " sinais)</span></div>" +
+              "<strong style='color:var(--green);'>" + item.win_rate + "%</strong>" +
+            "</div>";
+        });
+
+        var elHora = document.getElementById("listaPorHoraRadar");
+        elHora.innerHTML = "";
+        (d.por_hora || []).forEach(function(h) {
+          var corH = h.win_rate >= 78 ? "var(--green)" : (h.win_rate >= 68 ? "var(--amber)" : "var(--red)");
+          elHora.innerHTML +=
+            "<div style='background:var(--bg-dark); padding:9px 11px; border-radius:9px; display:flex; justify-content:space-between; align-items:center; font-size:12px;'>" +
+              "<div><strong>" + h.hora + "</strong> <span style='color:var(--text-muted); font-size:10.5px;'>(" + h.wins + "W / " + h.losses + "L)</span></div>" +
+              "<strong style='color:" + corH + ";'>" + h.win_rate + "%</strong>" +
+            "</div>";
+        });
+
+        var elIns = document.getElementById("listaInsightsIA");
+        elIns.innerHTML = "";
+        (d.insights || []).forEach(function(ins) {
+          var borda = ins.tipo === "green" ? "var(--green)" : (ins.tipo === "amber" ? "var(--amber)" : "var(--gold)");
+          elIns.innerHTML +=
+            "<div style='background:var(--bg-dark); border-left:4px solid " + borda + "; border-radius:11px; padding:13px 15px;'>" +
+              "<span style='font-size:10px; font-weight:900; color:" + borda + "; text-transform:uppercase;'>" + ins.tag + "</span>" +
+              "<h4 style='font-size:14px; font-weight:900; margin:4px 0;'>" + ins.titulo + "</h4>" +
+              "<p style='font-size:12px; color:#CBD5E1; line-height:1.45;'>" + ins.desc + "</p>" +
+              "<p style='font-size:11px; color:var(--gold); margin-top:6px; font-weight:700;'>→ " + ins.acao + "</p>" +
+            "</div>";
+        });
+
+        var k = d.kpis;
+        document.getElementById("biTotalSinais").textContent = k.total;
+        document.getElementById("biSubWinLoss").textContent = k.wins + "W • " + k.losses + "L";
+        document.getElementById("biTaxaAcerto").textContent = k.taxa_acerto + "%";
+        document.getElementById("biConfMedia").textContent = k.conf_media + "%";
+        document.getElementById("biSequencia").textContent = k.sequencia;
+        document.getElementById("biMelhorAtivoNome").textContent = k.melhor_ativo.ativo;
+        document.getElementById("biMelhorAtivoTaxa").textContent = k.melhor_ativo.win_rate + "%";
+        document.getElementById("biPiorAtivoNome").textContent = k.pior_ativo.ativo;
+        document.getElementById("biPiorAtivoTaxa").textContent = k.pior_ativo.win_rate + "%";
+        document.getElementById("biWrCall").textContent = k.wr_call + "% Win";
+        document.getElementById("biWrPut").textContent = k.wr_put + "% Win";
+
+        var tbodyBi = document.getElementById("tabelaBiAtivos");
+        tbodyBi.innerHTML = "";
+        (d.top_volume || []).forEach(function(row) {
+          var corWr = row.win_rate >= 75 ? "var(--green)" : (row.win_rate >= 65 ? "var(--amber)" : "var(--red)");
+          tbodyBi.innerHTML +=
+            "<tr style='border-bottom:1px solid var(--border-subtle);'>" +
+              "<td style='padding:8px 6px; font-weight:800;'>" + row.ativo + "</td>" +
+              "<td style='padding:8px 6px;'>" + row.ops + "</td>" +
+              "<td style='padding:8px 6px; color:var(--green); font-weight:700;'>" + row.wins + "</td>" +
+              "<td style='padding:8px 6px; color:var(--red); font-weight:700;'>" + row.losses + "</td>" +
+              "<td style='padding:8px 6px; color:" + corWr + "; font-weight:900;'>" + row.win_rate + "%</td>" +
+              "<td style='padding:8px 6px; text-align:right; color:var(--gold); font-weight:700;'>" + row.confianca + "%</td>" +
+            "</tr>";
+        });
+      } catch (e) {}
+    }
+    carregarInteligenciaServidor(7);
+    setInterval(function() { carregarInteligenciaServidor(7); }, 60000);
 
     inicializarSistema();
   </script>
