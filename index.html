@@ -1980,8 +1980,11 @@
       var grid = document.getElementById("gridCalendarioTrader");
       if (!grid) return;
       grid.innerHTML = "";
-      var diaHoje = new Date().getDate();
-      for (var d = 1; d <= 30; d++) {
+    var agora = new Date();
+    var diaHoje = agora.getDate();
+    var totalDiasMes = new Date(agora.getFullYear(), agora.getMonth() + 1, 0).getDate();
+    for (var d = 1; d <= totalDiasMes; d++) {
+  
         (function(diaNum) {
           var div = document.createElement("div");
           var isHoje = (diaNum === diaHoje);
