@@ -1339,6 +1339,7 @@
       "Nilma H. lucrou +R$ 600,00 em ETHUSDT VENDA",
     ];
 
+        var PROVAS_BASE_HTML = PROVAS_SOCIAIS.slice();
     var indiceSocialAtual = 0;
 
     async function atualizarFeedSocialServidor() {
@@ -1346,8 +1347,26 @@
         var r = await fetch(API_BACKEND_URL + "/api/social-feed");
         if (!r.ok) return;
         var d = await r.json();
-        if (d.ok && Array.isArray(d.mensagens) && d.mensagens.length > 0) {
-          PROVAS_SOCIAIS = d.mensagens;
+        if (d.ok && Array.isArray(d.mensagens)) {
+          var unicosReais = [];
+          var vistos = new Set();
+          d.mensagens.forEach(function(m) {
+            if (!vistos.has(m)) {
+              vistos.add(m);
+              unicosReais.push(m);
+            }
+          });
+          var misturado = [];
+          var maxLen = Math.max(unicosReais.length, PROVAS_BASE_HTML.length);
+          for (var i = 0; i < maxLen; i++) {
+            if (i < unicosReais.length && !misturado.includes(unicosReais[i])) {
+              misturado.push(unicosReais[i]);
+            }
+            if (i < PROVAS_BASE_HTML.length && !misturado.includes(PROVAS_BASE_HTML[i])) {
+              misturado.push(PROVAS_BASE_HTML[i]);
+            }
+          }
+          if (misturado.length > 0) PROVAS_SOCIAIS = misturado;
         }
       } catch (e) {}
     }
