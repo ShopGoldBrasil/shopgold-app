@@ -1941,4 +1941,33 @@
 
         var hist = u.historico || [];
         
+        if (hist.length > 0) {
+          var tbody = document.getElementById("tabelaHistorico");
+          tbody.innerHTML = "";
+          hist.forEach(function(op) {
+            var corDir = op.direcao === "COMPRA" ? "var(--green)" : "var(--red)";
+            var corRes = op.ganhou ? "var(--green)" : "var(--red)";
+            var sinalPlus = op.ganhou ? "+" : "";
+            var tr = document.createElement("tr");
+            tr.innerHTML =
+              "<td style='padding:7px 6px; color:var(--text-muted); font-family:monospace;'>" + op.hora + "</td>" +
+              "<td style='padding:7px 6px; font-weight:800;'>" + op.ativo + "</td>" +
+              "<td style='padding:7px 6px; font-weight:800; color:" + corDir + ";'>" + op.direcao + "</td>" +
+              "<td style='padding:7px 6px;'>" + MOEDA + Number(op.entrada).toFixed(2) + "</td>" +
+              "<td style='padding:7px 6px; text-align:right; font-weight:900; color:" + corRes + ";'>" + sinalPlus + MOEDA + Number(op.resultado).toFixed(2) + "</td>";
+            tbody.appendChild(tr);
+          });
+          if (ultimoTotalHistorico >= 0 && hist.length > ultimoTotalHistorico) {
+            var ultima = hist[0];
+            falarIA(ultima.ganhou ? "Operação encerrada com Win em " + ultima.ativo : "Operação encerrada com Loss em " + ultima.ativo);
+          }
+        }
+        ultimoTotalHistorico = hist.length;
+      } catch (e) {}
+    }, 3000);
+
+    inicializarSistema();
+  </script>
+</body>
+</html>
  
