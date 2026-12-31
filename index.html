@@ -2065,7 +2065,16 @@
         var seg = String(rest % 60).padStart(2, "0");
         document.getElementById("overlayTimerClock").textContent = min + ":" + seg;
         document.getElementById("overlayProgressBar").style.width = Math.min(100, (rest / totalSegInicial) * 100) + "%";
-        if (rest <= 0) clearInterval(cronometroRealInterval);
+      if (rest <= 0) {
+          clearInterval(cronometroRealInterval);
+          if (op.fase !== "PREPARANDO") {
+            setTimeout(function() {
+              document.getElementById("sinalOverlayCard").classList.add("hidden");
+            }, 1800);
+          }
+        }
+
+        
       }, 1000);
     }
 
@@ -2125,12 +2134,21 @@
       } catch (e) {}
     }, 1500);
     
+    var periodoInteligenciaAtual = 7;
     async function carregarInteligenciaServidor(dias) {
+      periodoInteligenciaAtual = dias || 7;
+      document.querySelectorAll("[onclick^='carregarInteligenciaServidor(']").forEach(function(b) {
+        var ativoBtn = b.getAttribute("onclick") === "carregarInteligenciaServidor(" + periodoInteligenciaAtual + ")";
+        b.style.background = ativoBtn ? "var(--gold-soft)" : "";
+        b.style.color = ativoBtn ? "var(--gold)" : "#FFF";
+        b.style.borderColor = ativoBtn ? "var(--gold)" : "var(--border-subtle)";
+      });
       try {
-        var r = await fetch(API_BACKEND_URL + "/api/inteligencia?dias=" + (dias || 7));
+        var r = await fetch(API_BACKEND_URL + "/api/inteligencia?dias=" + periodoInteligenciaAtual);
         if (!r.ok) return;
         var d = await r.json();
         if (!d.ok) return;
+
 
         var f = d.faixas;
         document.getElementById("faixaAntHora").textContent = f.anterior.hora;
@@ -2221,7 +2239,7 @@
       } catch (e) {}
     }
     carregarInteligenciaServidor(7);
-    setInterval(function() { carregarInteligenciaServidor(7); }, 60000);
+    setInterval(function() { carregarInteligenciaServidor(periodoInteligenciaAtual); }, 60000);
 
     inicializarSistema();
   </script>
