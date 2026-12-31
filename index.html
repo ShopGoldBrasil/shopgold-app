@@ -1319,20 +1319,50 @@
       indiceRadar = (indiceRadar + 1) % CATALOGO_46.length;
     }, 2000);
 
-    var PROVAS_SOCIAIS = [
-      "Membro VIP lucrou +43,50 em SOL/USDT COMPRA",
-      "Membro VIP lucrou +21,75 em AUD/CHF VENDA",
-      "Membro VIP lucrou +87,00 em OURO COMPRA",
-      "Membro VIP lucrou +17,40 em EUR/CHF VENDA"
+      var PROVAS_SOCIAIS = [
+      "Lucas M. lucrou +R$ 43,50 em SOLUSDT COMPRA",
+      "Mariana S. lucrou +R$ 87,00 em EURCHF VENDA",
+      "Ricardo B. lucrou +R$ 300,00 em OURO COMPRA",
+      "Carlos E. lucrou +R$ 21,75 em AUDCHF COMPRA",
+      "Vanessa M. lucrou +R$ 150,00 em GBPUSD VENDA",
+      "Fernanda R. lucrou +R$ 65,25 em BTCUSDT COMPRA",
+      "Eduardo H. lucrou +R$ 217,50 em USOIL COMPRA",
+      "Rodrigo A. lucrou +R$ 17,40 em PRATA VENDA",
+      "Juliana P. lucrou +R$ 130,50 em ETHUSDT COMPRA",
+      "André F. lucrou +R$ 261,00 em EURGBP VENDA",
+      "Bruno T. lucrou +R$ 34,80 em EURUSD VENDA",
+      "Renata S. lucrou +R$ 174,00 em NZDJPY COMPRA",
+      "Camila O. lucrou +R$ 52,20 em GBPJPY COMPRA",
+      "Henrique C. lucrou +R$ 113,10 em AVAXUSDT VENDA"
+      "Solange A. lucrou +R$ 400,00 em DOGEUSDT VENDA"
+      "Henrique Y. lucrou +R$ 90,00 em BTCUSDT VENDA"
+      "Nilma H. lucrou +R$ 600,00 em ETHUSDT VENDA"
     ];
+
+    var indiceSocialAtual = 0;
+
+    async function atualizarFeedSocialServidor() {
+      try {
+        var r = await fetch(API_BACKEND_URL + "/api/social-feed");
+        if (!r.ok) return;
+        var d = await r.json();
+        if (d.ok && Array.isArray(d.mensagens) && d.mensagens.length > 0) {
+          PROVAS_SOCIAIS = d.mensagens;
+        }
+      } catch (e) {}
+    }
+    atualizarFeedSocialServidor();
+    setInterval(atualizarFeedSocialServidor, 30000);
+
     setInterval(function() {
       var toast = document.getElementById("toastSocial");
       var txt = document.getElementById("toastSocialTexto");
-      if (!toast || !txt) return;
-      txt.textContent = PROVAS_SOCIAIS[Math.floor(Math.random() * PROVAS_SOCIAIS.length)];
+      if (!toast || !txt || PROVAS_SOCIAIS.length === 0) return;
+      txt.textContent = PROVAS_SOCIAIS[indiceSocialAtual % PROVAS_SOCIAIS.length];
+      indiceSocialAtual++;
       toast.classList.remove("hidden");
       setTimeout(function() { toast.classList.add("hidden"); }, 4500);
-    }, 18000);
+    }, 16000);
 
     function mudarAba(aba) {
       document.querySelectorAll(".tab-content").forEach(function(el) { el.classList.add("hidden"); });
