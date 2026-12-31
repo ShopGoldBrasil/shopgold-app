@@ -71,7 +71,7 @@
       75% { top: 210px; opacity: 1; }
       100% { top: 270px; opacity: 0; }
     }
-    .sinal-overlay-card { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); width: 280px; background: rgba(17, 22, 31, 0.95); backdrop-filter: blur(10px); border: 2px solid var(--gold); border-radius: 16px; padding: 14px; z-index: 50; box-shadow: 0 18px 45px rgba(0,0,0,0.9); text-align: center; transition: 0.25s; }
+    .sinal-overlay-card { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); width: 280px; background: rgba(17, 22, 31, 0.96); backdrop-filter: blur(10px); border: 2px solid var(--gold); border-radius: 16px; padding: 14px; z-index: 50; box-shadow: 0 18px 45px rgba(0,0,0,0.92); text-align: center; transition: 0.25s; }
     .sinal-overlay-card.hidden { display: none !important; }
     .sinal-overlay-card.call { border-color: var(--green); box-shadow: 0 0 34px rgba(18,184,62,0.55); }
     .sinal-overlay-card.put { border-color: var(--red); box-shadow: 0 0 34px rgba(220,76,62,0.55); }
@@ -128,7 +128,8 @@
       .sidebar.open { left: 0 !important; }
       .sidebar-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 9700; }
       .workspace-wrap { flex-direction: column-reverse; }
-      .split-broker { width: 100% !important; height: 430px; border-bottom: 1.5px solid var(--gold-border); }
+      .split-broker { width: 100% !important; height: 340px !important; min-height: 340px !important; border-bottom: 2px solid var(--gold); }
+      .sinal-overlay-card { top: 44px !important; width: 250px !important; padding: 10px !important; }
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .main-area { padding: 14px 14px 195px; }
       .hud-wrapper { top: auto !important; bottom: 68px !important; right: 10px !important; width: 185px !important; transform: scale(0.84); transform-origin: bottom right; }
@@ -847,6 +848,10 @@
             <button onclick="alternarSplitScreen()" class="btn-dark" style="padding:5px 9px; font-size:11px;">Ocultar ✕</button>
           </div>
         </div>
+        <div style="background:rgba(245,196,48,0.14); border-bottom:1px solid var(--gold-border); padding:6px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11px;">
+          <span style="color:#FDE68A;">Novo por aqui?</span>
+          <a href="https://r.ryvon.io/l/1296/1320" target="_blank" style="color:var(--gold); font-weight:900; text-decoration:underline;">Criar Conta pelo Link Oficial Shop Gold ↗</a>
+        </div>
         <iframe id="iframeGraficoM5" src="about:blank" style="width:100%; flex:1; border:none;"></iframe>
       </aside>
     </div>
@@ -941,6 +946,9 @@
     var roboLigado = false, hudFixado = false, contaConectada = false, splitAberto = false;
     var wins = 0, losses = 0, lucroDia = 0, indiceRadar = 0;
     var timerOverlayInterval = null;
+    var ultimaOpVisualId = "";
+    var ultimoTotalHistorico = -1;
+    var cronometroRealInterval = null;
 
     function inicializarSistema() {
       ["btnCheckoutModal", "btnCheckoutDashboard", "btnAssinarCakto"].forEach(function(id) {
@@ -953,6 +961,9 @@
       });
       var btnTelaCheia = document.getElementById("btnTelaCheiaMamba");
       if (btnTelaCheia) btnTelaCheia.href = APP_MAMBA_URL;
+
+      var linkAfiliadoCorretora = document.getElementById("linkAfiliadoCorretoraBar");
+      if (linkAfiliadoCorretora) linkAfiliadoCorretora.href = LINK_AFILIADO_MAMBA;
 
       montarTutoriais();
       montarDiario();
@@ -1800,6 +1811,133 @@
     function instalarPWA() {
       alert("Para instalar o App Robô Shop Gold IA: No iPhone (Safari), toque em Compartilhar e depois em Adicionar a Tela de Inicio. No Android ou Chrome, toque nos 3 pontinhos e depois em Instalar aplicativo.");
     }
+
+    function exibirOperacaoRealNaTela(op) {
+      if (!op || !op.id || op.id === ultimaOpVisualId) return;
+      ultimaOpVisualId = op.id;
+
+      var panel = document.getElementById("splitBrokerPanel");
+      var resizer = document.getElementById("splitResizer");
+      if (panel && panel.classList.contains("hidden")) {
+        panel.classList.remove("hidden");
+        if (resizer) resizer.classList.remove("hidden");
+        carregarCorretoraSplit();
+      }
+
+      var isCall = op.direcao === "COMPRA";
+      var cometa = document.getElementById("cometaBeam");
+      var card = document.getElementById("sinalOverlayCard");
+      var hud = document.getElementById("hudWrapper");
+      var nucleo = document.getElementById("radarNucleo");
+
+      if (cometa) {
+        cometa.className = "cometa-beam";
+        void cometa.offsetWidth;
+        cometa.classList.add(isCall ? "call" : "put");
+      }
+      if (hud) {
+        hud.classList.remove("flash-call", "flash-put");
+        hud.classList.add(isCall ? "flash-call" : "flash-put");
+      }
+      if (nucleo) {
+        nucleo.className = isCall ? "radar-inner locked-call" : "radar-inner locked-put";
+        document.getElementById("radarCentroAtivo").textContent = op.ativo;
+        document.getElementById("radarCentroSub").textContent = op.direcao;
+      }
+
+      var tituloFase = op.fase === "PREPARANDO"
+        ? "SINAL ENCONTRADO • PREPARANDO ENTRADA"
+        : (op.fase === "GALE 1" ? "PROTEÇÃO GALE 1 ATIVA • OPERANDO" : "ENTRADA EXECUTADA • OPERANDO M5");
+
+      document.getElementById("statusTexto").textContent = op.fase + " • " + op.ativo + " (" + op.direcao + ")";
+      document.getElementById("hudStatusTexto").textContent = op.fase + " " + op.ativo;
+
+      if (card) {
+        card.className = "sinal-overlay-card " + (isCall ? "call" : "put");
+        document.getElementById("overlayFaseBadge").textContent = tituloFase;
+        document.getElementById("overlayAtivo").textContent = op.ativo + " • M5";
+        var dirEl = document.getElementById("overlayDirecao");
+        dirEl.textContent = isCall ? "COMPRA (CALL)" : "VENDA (PUT)";
+        dirEl.style.color = isCall ? "var(--green)" : "var(--red)";
+        document.getElementById("overlayProb").textContent = op.confianca + "% Aprovação IA";
+        document.getElementById("overlayTimerLabel").textContent = op.fase === "PREPARANDO" ? "Disparo automático em" : "Fechamento da vela em";
+        document.getElementById("overlayProgressBar").style.background = isCall ? "var(--green)" : "var(--red)";
+      }
+
+      if (op.fase === "PREPARANDO") {
+        falarIA("Sinal encontrado. " + op.direcao + " em " + op.ativo + ".");
+      } else if (op.fase === "GALE 1") {
+        falarIA("Proteção Gale 1 ativada em " + op.ativo + ".");
+      } else {
+        falarIA("Ordem executada. " + op.direcao + " em " + op.ativo + ".");
+      }
+
+      if (cronometroRealInterval) clearInterval(cronometroRealInterval);
+      var totalSegInicial = Math.max(1, Math.round((op.alvo_ts - Date.now()) / 1000));
+      cronometroRealInterval = setInterval(function() {
+        var rest = Math.max(0, Math.round((op.alvo_ts - Date.now()) / 1000));
+        var min = String(Math.floor(rest / 60)).padStart(2, "0");
+        var seg = String(rest % 60).padStart(2, "0");
+        document.getElementById("overlayTimerClock").textContent = min + ":" + seg;
+        document.getElementById("overlayProgressBar").style.width = Math.min(100, (rest / totalSegInicial) * 100) + "%";
+        if (rest <= 0) clearInterval(cronometroRealInterval);
+      }, 1000);
+    }
+
+    setInterval(async function() {
+      if (!usuarioAtual) return;
+      try {
+        var resp = await fetch(API_BACKEND_URL + "/api/me?email=" + encodeURIComponent(usuarioAtual.email));
+        if (!resp.ok) return;
+        var data = await resp.json();
+        if (!data.ok || !data.user) return;
+        var u = data.user;
+
+        wins = u.wins || 0;
+        losses = u.losses || 0;
+        lucroDia = u.lucro_dia || 0;
+        atualizarPlacar();
+
+        if (u.operacao_ativa && u.operacao_ativa.id) {
+          exibirOperacaoRealNaTela(u.operacao_ativa);
+        } else if (ultimaOpVisualId !== "") {
+          ultimaOpVisualId = "";
+          document.getElementById("sinalOverlayCard").classList.add("hidden");
+          document.getElementById("hudWrapper").classList.remove("flash-call", "flash-put");
+          document.getElementById("radarNucleo").className = "radar-inner";
+          document.getElementById("radarCentroAtivo").textContent = "M5";
+          document.getElementById("radarCentroSub").textContent = "46 ATIVOS";
+          if (roboLigado) {
+            document.getElementById("statusTexto").textContent = "ATIVO NA NUVEM • ESCANEANDO M5";
+            document.getElementById("hudStatusTexto").textContent = "AUTO ACTIVE";
+          }
+        }
+
+        var hist = u.historico || [];
+        if (hist.length > 0) {
+          var tbody = document.getElementById("tabelaHistorico");
+          tbody.innerHTML = "";
+          hist.forEach(function(op) {
+            var corDir = op.direcao === "COMPRA" ? "var(--green)" : "var(--red)";
+            var corRes = op.ganhou ? "var(--green)" : "var(--red)";
+            var sinalPlus = op.ganhou ? "+" : "";
+            var tr = document.createElement("tr");
+            tr.innerHTML =
+              "<td style='padding:7px 6px; color:var(--text-muted); font-family:monospace;'>" + op.hora + "</td>" +
+              "<td style='padding:7px 6px; font-weight:800;'>" + op.ativo + "</td>" +
+              "<td style='padding:7px 6px; font-weight:800; color:" + corDir + ";'>" + op.direcao + "</td>" +
+              "<td style='padding:7px 6px;'>" + MOEDA + Number(op.entrada).toFixed(2) + "</td>" +
+              "<td style='padding:7px 6px; text-align:right; font-weight:900; color:" + corRes + ";'>" + sinalPlus + MOEDA + Number(op.resultado).toFixed(2) + "</td>";
+            tbody.appendChild(tr);
+          });
+          if (ultimoTotalHistorico >= 0 && hist.length > ultimoTotalHistorico) {
+            var ultima = hist[0];
+            falarIA(ultima.ganhou ? "Operação encerrada com Win em " + ultima.ativo : "Operação encerrada com Loss em " + ultima.ativo);
+          }
+        }
+        ultimoTotalHistorico = hist.length;
+      } catch (e) {}
+    }, 3000);
 
     inicializarSistema();
   </script>
