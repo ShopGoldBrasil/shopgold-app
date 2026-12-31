@@ -122,17 +122,18 @@
     .modal-card { background: var(--bg-card); border: 1.5px solid var(--gold-border); border-radius: 18px; width: 100%; max-width: 440px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.9); }
 
     @media (max-width: 1024px) {
-      .split-resizer { display: none !important; }
+      .split-resizer { display: flex !important; width: 100% !important; height: 22px !important; cursor: row-resize !important; border-top: 1.5px solid var(--gold) !important; border-bottom: 1.5px solid var(--gold) !important; background: #171E2B !important; touch-action: none; }
+      .split-resizer::after { content: "═══  ⇅ ARRASTE PARA AJUSTAR O GRÁFICO  ═══" !important; font-size: 10px !important; letter-spacing: 0.5px; }
       .mobile-topbar { display: flex !important; justify-content: space-between; align-items: center; background: var(--bg-card); border-bottom: 1px solid var(--gold-border); padding: 10px 14px; position: sticky; top: 0; z-index: 9400; }
       .sidebar { position: fixed !important; top: 0; left: -275px; bottom: 0; width: 265px !important; z-index: 9800; transition: left 0.28s ease; box-shadow: 10px 0 30px rgba(0,0,0,0.85); }
       .sidebar.open { left: 0 !important; }
       .sidebar-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 9700; }
       .workspace-wrap { flex-direction: column-reverse; }
-      .split-broker { width: 100% !important; height: 340px !important; min-height: 340px !important; border-bottom: 2px solid var(--gold); }
+      .split-broker { width: 100% !important; height: 56vh; min-height: 220px !important; max-height: 82vh !important; }
       .sinal-overlay-card { top: 44px !important; width: 250px !important; padding: 10px !important; }
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .main-area { padding: 14px 14px 195px; }
-      .hud-wrapper { top: auto !important; bottom: 68px !important; right: 10px !important; width: 185px !important; transform: scale(0.84); transform-origin: bottom right; }
+      .hud-wrapper { top: auto !important; bottom: 64px !important; right: 6px !important; width: 185px !important; transform: scale(0.74); transform-origin: bottom right; }
       .robo-stage { width: 112px !important; height: 92px !important; margin-bottom: -14px !important; }
       .mobile-nav { display: flex !important; justify-content: space-around; align-items: center; position: fixed; bottom: 0; left: 0; right: 0; width: 100%; background: var(--bg-card); border-top: 1.5px solid var(--gold); padding: 10px 4px; z-index: 9500; }
       .mobile-nav button { flex: 1; background: transparent; border: none; color: #E2E8F0; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -141,7 +142,8 @@
   </style>
 </head>
 <body>
-  <!-- TELA DE LOGIN / CADASTRO PRÓPRIO (ROBÔ SHOP GOLD IA) -->
+
+<!-- TELA DE LOGIN / CADASTRO PRÓPRIO (ROBÔ SHOP GOLD IA) -->
   <div id="authScreen" class="auth-screen">
     <div class="auth-box">
       <div style="text-align:center;">
@@ -911,7 +913,7 @@
     </div>
   </div>
   <script>
-    if ("serviceWorker" in navigator) {
+     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(regs) {
         for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
       });
@@ -961,9 +963,6 @@
       });
       var btnTelaCheia = document.getElementById("btnTelaCheiaMamba");
       if (btnTelaCheia) btnTelaCheia.href = APP_MAMBA_URL;
-
-      var linkAfiliadoCorretora = document.getElementById("linkAfiliadoCorretoraBar");
-      if (linkAfiliadoCorretora) linkAfiliadoCorretora.href = LINK_AFILIADO_MAMBA;
 
       montarTutoriais();
       montarDiario();
@@ -1229,25 +1228,47 @@
       if (!resizer || !rightPane || !container) return;
 
       var redimensionando = false;
-      resizer.addEventListener("mousedown", function(e) {
-        e.preventDefault();
+
+      function iniciarArraste(e) {
+        if (e.cancelable) e.preventDefault();
         redimensionando = true;
         resizer.classList.add("dragging");
         if (iframe) iframe.style.pointerEvents = "none";
-      });
-      window.addEventListener("mousemove", function(e) {
+      }
+
+      function moverArraste(clientX, clientY) {
         if (!redimensionando) return;
-        var rect = container.getBoundingClientRect();
-        var novaLarguraDireita = rect.right - e.clientX;
-        var pct = Math.max(25, Math.min(75, (novaLarguraDireita / rect.width) * 100));
-        rightPane.style.width = pct + "%";
-      });
-      window.addEventListener("mouseup", function() {
+        if (window.innerWidth <= 1024) {
+          var rectMob = container.getBoundingClientRect();
+          var novaAlturaTopo = clientY - rectMob.top;
+          var alturaClamped = Math.max(220, Math.min(window.innerHeight * 0.82, novaAlturaTopo));
+          rightPane.style.height = alturaClamped + "px";
+        } else {
+          var rect = container.getBoundingClientRect();
+          var novaLarguraDireita = rect.right - clientX;
+          var pct = Math.max(25, Math.min(75, (novaLarguraDireita / rect.width) * 100));
+          rightPane.style.width = pct + "%";
+        }
+      }
+
+      function finalizarArraste() {
         if (!redimensionando) return;
         redimensionando = false;
         resizer.classList.remove("dragging");
         if (iframe) iframe.style.pointerEvents = "auto";
-      });
+      }
+
+      resizer.addEventListener("mousedown", iniciarArraste);
+      window.addEventListener("mousemove", function(e) { moverArraste(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", finalizarArraste);
+
+      resizer.addEventListener("touchstart", iniciarArraste, { passive: false });
+      window.addEventListener("touchmove", function(e) {
+        if (redimensionando && e.touches[0]) {
+          moverArraste(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      window.addEventListener("touchend", finalizarArraste);
     }
 
     function carregarCorretoraSplit() {
@@ -1669,10 +1690,15 @@
       document.getElementById("hudSaldo").textContent = MOEDA + lucroDia.toFixed(0);
     }
 
-    function zerarPlacar() {
-      wins = 0; losses = 0; lucroDia = 0;
+    async function zerarPlacar() {
+      wins = 0; losses = 0; lucroDia = 0; ultimoTotalHistorico = 0;
       document.getElementById("tabelaHistorico").innerHTML = "<tr><td colspan='5' style='text-align:center; color:var(--text-muted); padding:16px 0; font-size:11px;'>Nenhuma operação encerrada nesta sessão.</td></tr>";
       atualizarPlacar();
+      if (usuarioAtual) {
+        try {
+          await fetch(API_BACKEND_URL + "/api/robo/zerar?email=" + encodeURIComponent(usuarioAtual.email), { method: "POST" });
+        } catch (e) {}
+      }
     }
 
     function iniciarUploadPrint() {
@@ -1914,32 +1940,5 @@
         }
 
         var hist = u.historico || [];
-        if (hist.length > 0) {
-          var tbody = document.getElementById("tabelaHistorico");
-          tbody.innerHTML = "";
-          hist.forEach(function(op) {
-            var corDir = op.direcao === "COMPRA" ? "var(--green)" : "var(--red)";
-            var corRes = op.ganhou ? "var(--green)" : "var(--red)";
-            var sinalPlus = op.ganhou ? "+" : "";
-            var tr = document.createElement("tr");
-            tr.innerHTML =
-              "<td style='padding:7px 6px; color:var(--text-muted); font-family:monospace;'>" + op.hora + "</td>" +
-              "<td style='padding:7px 6px; font-weight:800;'>" + op.ativo + "</td>" +
-              "<td style='padding:7px 6px; font-weight:800; color:" + corDir + ";'>" + op.direcao + "</td>" +
-              "<td style='padding:7px 6px;'>" + MOEDA + Number(op.entrada).toFixed(2) + "</td>" +
-              "<td style='padding:7px 6px; text-align:right; font-weight:900; color:" + corRes + ";'>" + sinalPlus + MOEDA + Number(op.resultado).toFixed(2) + "</td>";
-            tbody.appendChild(tr);
-          });
-          if (ultimoTotalHistorico >= 0 && hist.length > ultimoTotalHistorico) {
-            var ultima = hist[0];
-            falarIA(ultima.ganhou ? "Operação encerrada com Win em " + ultima.ativo : "Operação encerrada com Loss em " + ultima.ativo);
-          }
-        }
-        ultimoTotalHistorico = hist.length;
-      } catch (e) {}
-    }, 3000);
-
-    inicializarSistema();
-  </script>
-</body>
-</html>
+        
+ 
