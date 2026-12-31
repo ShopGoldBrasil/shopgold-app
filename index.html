@@ -1977,11 +1977,25 @@
 
     function montarDiario() {
       var grid = document.getElementById("gridCalendarioTrader");
+      if (!grid) return;
+      grid.innerHTML = "";
+      var diaHoje = new Date().getDate();
       for (var d = 1; d <= 30; d++) {
-        var div = document.createElement("div");
-        div.style.cssText = "background:var(--bg-dark); border:1px solid var(--border-subtle); border-radius:8px; padding:9px 0; font-weight:700;";
-        div.textContent = d;
-        grid.appendChild(div);
+        (function(diaNum) {
+          var div = document.createElement("div");
+          var isHoje = (diaNum === diaHoje);
+          var corHoje = lucroDia > 0 ? "var(--green)" : (lucroDia < 0 ? "var(--red)" : "var(--gold)");
+          div.style.cssText = "background:" + (isHoje && lucroDia !== 0 ? (lucroDia > 0 ? "rgba(18,184,62,0.18)" : "rgba(220,76,62,0.18)") : "var(--bg-dark)") + "; border:1.5px solid " + (isHoje ? corHoje : "var(--border-subtle)") + "; border-radius:8px; padding:8px 2px; font-weight:800; cursor:pointer; transition:0.15s;";
+          div.innerHTML = "<div>" + diaNum + "</div>" + (isHoje ? "<div style='font-size:9px; color:" + corHoje + "; margin-top:2px;'>" + (lucroDia >= 0 ? "+" : "") + lucroDia.toFixed(0) + "</div>" : "<div style='font-size:9px; color:var(--text-muted); margin-top:2px;'>--</div>");
+          div.onclick = function() {
+            if (isHoje) {
+              alert("Resumo do Dia " + diaNum + ":\n• Wins: " + wins + " | Losses: " + losses + "\n• Resultado Líquido: " + MOEDA + lucroDia.toFixed(2));
+            } else {
+              alert("Dia " + diaNum + ": Nenhuma operação registrada nesta data.");
+            }
+          };
+          grid.appendChild(div);
+        })(d);
       }
     }
 
