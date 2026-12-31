@@ -129,7 +129,7 @@
       .sidebar.open { left: 0 !important; }
       .sidebar-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 9700; }
       .workspace-wrap { flex-direction: column-reverse; }
-      .split-broker { width: 100% !important; height: 68vh; min-height: 220px !important; max-height: 92vh !important; }
+      .split-broker { width: 100% !important; height: 78vh; min-height: 220px !important; max-height: 95vh !important; }
       .sinal-overlay-card { top: 44px !important; width: 250px !important; padding: 10px !important; }
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .main-area { padding: 14px 14px 195px; }
@@ -1241,7 +1241,7 @@
         if (window.innerWidth <= 1024) {
           var rectMob = container.getBoundingClientRect();
           var novaAlturaTopo = clientY - rectMob.top;
-          var alturaClamped = Math.max(220, Math.min(window.innerHeight * 0.82, novaAlturaTopo));
+          var alturaClamped = Math.max(220, Math.min(window.innerHeight * 0.95, novaAlturaTopo));
           rightPane.style.height = alturaClamped + "px";
         } else {
           var rect = container.getBoundingClientRect();
