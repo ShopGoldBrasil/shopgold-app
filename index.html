@@ -140,11 +140,12 @@
       .mobile-nav button span:first-child { font-size: 18px; }
     }
     @media (min-width: 1025px) {
-      .split-layout { height: calc(100vh - 54px) !important; overflow: hidden !important; }
-      .split-left { min-width: 260px !important; width: 420px; height: 100% !important; overflow-y: auto !important; overflow-x: hidden !important; }
-      .split-broker { flex: 1 1 auto !important; min-width: 300px !important; height: 100% !important; }
-      #splitResizer { flex: 0 0 8px !important; width: 8px !important; cursor: col-resize !important; transition: none !important; animation: none !important; }
+      .split-layout { display: flex !important; height: calc(100vh - 54px) !important; overflow: hidden !important; }
+      .split-left { flex: 1 1 auto !important; min-width: 280px !important; height: 100% !important; overflow-y: auto !important; overflow-x: hidden !important; }
+      .split-broker { flex: none !important; width: 58%; min-width: 300px !important; max-width: 78vw !important; height: 100% !important; overflow: hidden !important; }
+      #splitResizer { flex: 0 0 10px !important; width: 10px !important; cursor: col-resize !important; z-index: 50 !important; user-select: none !important; }
     }
+
 
   </style>
 </head>
